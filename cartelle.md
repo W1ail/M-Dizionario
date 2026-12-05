@@ -7,6 +7,8 @@ qui ci sono solo l'ordine e le cartelle ancora vuote. Si modifica dal sito (Cart
 - Algebra
   - Equazioni e disequazioni
     - Esponenziali
+    - Irrazionali
+    - Valori assoluti
 - Analisi
   - Funzioni
     - Monotonia
