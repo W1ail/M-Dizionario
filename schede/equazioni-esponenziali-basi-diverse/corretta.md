@@ -2,7 +2,7 @@
 id: equazioni-esponenziali-basi-diverse
 versione: corretta
 titolo: Memorandum - Equazioni a basi diverse
-cartella: Algebra / Equazioni e disequazioni / Esponenziali
+cartella: Equazioni e Disequazioni / Esponenziali
 tag: [esponenziali, basi diverse, monotonia, unicità della soluzione, memorandum]
 voci: [Equazioni esponenziali a basi diverse, Basi diverse (equazioni esponenziali)]
 fonte: Quaderno p. 128-129

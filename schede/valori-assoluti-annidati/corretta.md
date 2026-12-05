@@ -2,7 +2,7 @@
 id: valori-assoluti-annidati
 versione: corretta
 titolo: Risoluzione di equazioni e disequazioni con valori assoluti annidati
-cartella: Algebra / Equazioni e disequazioni / Valori assoluti
+cartella: Equazioni e Disequazioni / Valori assoluti
 tag: [valore assoluto, modulo, valori assoluti annidati, equazioni, disequazioni, doppia disuguaglianza, sistema, unione]
 voci: [Valori assoluti annidati, Moduli annidati, Modulo dentro un modulo, Equazioni con valori assoluti annidati, Disequazioni con valori assoluti annidati]
 fonte: Quaderno p. 133-134

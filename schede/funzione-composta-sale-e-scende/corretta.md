@@ -2,7 +2,7 @@
 id: funzione-composta-sale-e-scende
 versione: corretta
 titolo: Caratteristiche - Funzione composta: sale e scende
-cartella: Analisi / Funzioni / Monotonia
+cartella: Funzioni / Monotonia
 tag: [funzione composta, monotonia, crescente, decrescente, segni, somma di funzioni, costante, reciproco, verso]
 voci: [Monotonia delle funzioni composte, Funzione composta (crescente o decrescente), Le 3 operazioni sicure (monotonia), Operazioni sicure sulla monotonia, Reciproco di una funzione (monotonia), Somma di funzioni monotone, Costante per una funzione (monotonia)]
 fonte: Quaderno p. 129
