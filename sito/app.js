@@ -554,11 +554,144 @@ function showGuide() {
     <li>Fotografa la pagina del quaderno e mandala a Claude nel progetto: diventa una scheda e compare qui da sola.</li>
   </ul>
 
-  <h3>7. I tuoi dati</h3>
+  <h3>7. Chiedere a Claude</h3>
+  <ul>
+    <li>Premi <b>Chiedi a Claude</b> in alto e scrivi il problema o l'esercizio: Claude ti dice quali schede usare e perché, con il link a ogni scheda. Con <b>Come riordino le cartelle</b> gli chiedi invece consigli sulle cartelle; i cambi li fai tu nella <b>Mappa</b>.</li>
+    <li>La prima volta prepara il tuo <b>progetto in Claude</b>, seguendo i passi in fondo alla pagina Chiedi: così Claude legge tutte le schede per intero, direttamente da GitHub, senza caricare file. Quando aggiungi schede, nel progetto premi <b>Sync now</b>.</li>
+    <li>Il pulsante apre il progetto e copia la domanda: in Claude la incolli con <kbd>⌘</kbd>+<kbd>V</kbd> e premi Invio.</li>
+  </ul>
+
+  <h3>8. I tuoi dati</h3>
   <p>Ogni scheda è un file di testo nel tuo archivio GitHub${gh.repo ? ` (<a href="https://github.com/${esc(gh.repo)}" target="_blank" rel="noopener">${esc(gh.repo)}</a>)` : ''}, che conserva tutte le versioni: nella scheda, «Versioni salvate» porta alla cronologia delle modifiche. Il sito non salva nulla da nessun'altra parte.</p>
   </div>`;
   card.scrollTop = 0;
   document.title = 'Come si usa · Vocabolario matematico';
+}
+
+/* ================= chiedi a Claude ================= */
+// Il sito non ha un'AI sua: prepara la domanda e apre Claude. Con un progetto in Claude collegato al repository GitHub
+// Claude legge tutte le schede per intero; senza progetto il sito mette nella domanda l'elenco delle schede.
+let askMode = store.get('vm.askmode', 'schede');
+const ASK_URL_MAX = 6000;   // oltre questa lunghezza (codificata) il link è troppo lungo: si copia e si incolla
+const projUrl = () => store.get('vm.claudeproj', '');
+const projOf = s => { const m = String(s).trim().match(/^https:\/\/claude\.ai\/project\/([0-9a-z-]{8,})/i); return m ? 'https://claude.ai/project/' + m[1] : ''; };
+function siteUrl() {
+  if (location.hostname.endsWith('.github.io')) return location.origin + location.pathname;
+  if (BUILD.repo) { const [o, r] = BUILD.repo.split('/'); return `https://${o.toLowerCase()}.github.io/${r}/`; }
+  return '';
+}
+// testo della scheda: versione corretta con le correzioni accettate, senza le note; al massimo n caratteri
+function cardText(c, n) {
+  const v = c.versions.corretta || c.versions.letterale || c.main;
+  const b = accept(String(v.body || '').replace(/[ \t]?\{>>[\s\S]+?<<\}/g, '')).replace(/^## (Dal quaderno|Note di trascrizione)[\s\S]*$/m, '').replace(/<\/?ins>/g, '').trim();
+  return b.length > n ? b.slice(0, n).replace(/\s\S*$/, '') + ' …' : b;
+}
+const excerpt = (c, n) => cardText(c, n).replace(/\s+/g, ' ');
+const where = c => S.place[c.id] ? pretty(S.place[c.id]) : 'fuori dalle cartelle';
+const folderTree = () => flat(S.root).map(k => '  '.repeat(segs(k).length - 1) + '- ' + nameOf(k) + ' (' + cardsUnder(S.place, k).length + ')').join('\n') || '(nessuna cartella)';
+
+// istruzioni da incollare una volta nel progetto Claude
+function projInstr() {
+  const u = siteUrl() || 'INDIRIZZO-DEL-SITO/';
+  return `Questo progetto è il mio «Vocabolario matematico»: schede ricavate dai miei appunti di matematica, una per argomento.
+
+Come sono fatti i file:
+- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
+- schede/<nome>/letterale.md è la trascrizione parola per parola del quaderno: usala solo se te la chiedo.
+- cartelle.md è l'albero delle cartelle; ogni scheda dice la sua cartella nel campo «cartella».
+
+Quando ti descrivo un problema o un esercizio:
+- dimmi quali schede mi servono, dalla più utile, con una o due frasi sul perché e su come usarle;
+- per ogni scheda metti il link ${u}#<id>, dove <id> è il campo «id» della scheda;
+- se serve un argomento che nelle mie schede non c'è, dimmelo;
+- non risolvere tutto il problema, a meno che non te lo chieda: aiutami a capire da dove partire.
+
+Quando ti chiedo come riordinare le cartelle: proponi al massimo 10 passi semplici (cartelle da creare, rinominare, unire o spostare, schede da spostare), i più utili per primi, ognuno con il motivo. I cambi li faccio io nella Mappa del sito.
+
+Rispondi sempre in italiano, in modo semplice, con le formule in LaTeX.`;
+}
+
+/* --- la domanda --- */
+function askPrompt(text) {
+  const u = siteUrl(), t = text.trim();
+  if (projUrl()) return askMode === 'cartelle'
+    ? `Leggi le mie schede e cartelle.md e consigliami come riordinare le cartelle perché sia facile ritrovare gli argomenti.${t ? `\n\nCosa vorrei: ${t}` : ''}`
+    : `Quali delle mie schede mi servono per questo problema?\n\n${t}`;
+  const line = (c, n) => `- ${c.title}${u ? ` (${u}#${c.id})` : ''}\n  cartella: ${where(c)}; parole chiave: ${c.tags.join(', ') || '-'}${c.voci.length ? '; altri nomi: ' + c.voci.join(', ') : ''}${n ? '\n  inizio del testo: ' + excerpt(c, n) : ''}`;
+  const intro = 'Ti scrivo dal mio «Vocabolario matematico»: le schede che ho ricavato dai miei appunti di matematica, una per argomento.';
+  const head = askMode === 'cartelle'
+    ? `${intro} Qui sotto ci sono le mie cartelle e le schede che contengono.${t ? `\n\nCosa vorrei: ${t}` : ''}\n\nConsigliami come riordinare le cartelle perché sia facile ritrovare gli argomenti: quali cartelle creare, rinominare, unire o spostare, e in quale cartella mettere ogni scheda. Dammi un elenco di passi semplici che posso fare da solo nella Mappa del sito, ognuno con il suo motivo. Rispondi in italiano.`
+    : `${intro} Qui sotto c'è il problema su cui sto lavorando e l'elenco delle mie schede.\n\nIl mio problema:\n${t}\n\nDimmi quali delle mie schede mi servono per affrontarlo, dalla più utile, con una frase sul perché e su come usarla, e il link di ogni scheda. Se serve un argomento che nelle mie schede non c'è, dimmelo. Non risolvere tutto il problema: aiutami a capire da dove partire. Rispondi in italiano.`;
+  const tree = askMode === 'cartelle' ? '\n\nLe mie cartelle (tra parentesi il numero di schede):\n' + folderTree() : '';
+  let p = '';
+  for (const n of askMode === 'cartelle' ? [0] : [400, 150, 0]) {
+    p = head + tree + `\n\nLe mie schede (${cards.length}):\n` + cards.map(c => line(c, n)).join('\n');
+    if (encodeURIComponent(p).length <= ASK_URL_MAX) break;
+  }
+  return p;
+}
+
+/* --- pagina --- */
+function showAsk() {
+  view = 'ask'; cur = null; document.body.classList.remove('searching');
+  for (const b of pane.querySelectorAll('.entry.cur')) b.classList.remove('cur');
+  const txt = store.get('vm.ask.' + askMode, ''), p = projUrl(), repo = BUILD.repo || 'W1ail/M-Dizionario';
+  sheet.innerHTML = `<div class="guide ask">
+    <button type="button" class="back" data-back="1">← Elenco delle schede</button>
+    <h2>Chiedi a Claude</h2>
+    <p>Descrivi il problema o l'esercizio: Claude ti dice quali schede usare e perché, con il link a ogni scheda. Puoi anche chiedergli come riordinare le cartelle.</p>
+    <div class="qbar"><span class="muted">Cosa chiedi:</span><div class="seg" role="group" aria-label="Cosa chiedere"><button type="button" data-askmode="schede" aria-pressed="${askMode === 'schede'}">Quali schede mi servono</button><button type="button" data-askmode="cartelle" aria-pressed="${askMode === 'cartelle'}">Come riordino le cartelle</button></div></div>
+    <label class="field"><span>${askMode === 'cartelle' ? 'Cosa vorresti (puoi anche lasciarlo vuoto)' : 'Il problema o l\'esercizio'}</span>
+      <textarea id="ask-text" rows="5" placeholder="${askMode === 'cartelle' ? 'Per esempio: ho troppe cartelle sotto Analisi' : 'Per esempio: risolvere 3^x + 4^x = 5^x'}">${esc(txt)}</textarea></label>
+    <div class="row2"><button type="button" class="sbtn pri" id="ask-go"></button><button type="button" class="sbtn" id="ask-copy">Copia la domanda</button></div>
+    <p class="msg" id="ask-msg" role="status"></p>
+    <details class="askprev"><summary>Vedi la domanda che preparo</summary><pre id="ask-pre"></pre></details>
+    <details class="askprev" id="ask-setup"${p ? '' : ' open'}><summary>Il tuo progetto in Claude ${p ? '(collegato)' : '(consigliato, si prepara una volta)'}</summary>
+      <p>Con un progetto Claude legge tutte le tue schede per intero, direttamente da GitHub, e risponde meglio. Senza progetto il sito gli manda solo i titoli e l'inizio di ogni scheda.</p>
+      <ol class="steps">
+        <li>Apri <a href="https://claude.ai/projects" target="_blank" rel="noopener">i tuoi progetti in Claude</a> e creane uno nuovo, per esempio «Vocabolario matematico».</li>
+        <li>Nelle istruzioni del progetto incolla questo testo:<pre id="ask-instr">${esc(projInstr())}</pre><button type="button" class="sbtn" data-copy="ask-instr">Copia le istruzioni</button></li>
+        <li>Nelle conoscenze del progetto premi <b>+</b>, poi <b>GitHub</b>. Scegli <b>${esc(repo)}</b>, spunta la cartella <b>schede</b> e il file <b>cartelle.md</b>, poi premi <b>Add files</b>.</li>
+        <li>Copia l'indirizzo del progetto dalla barra di Chrome (inizia con https://claude.ai/project/) e incollalo qui:
+          <input type="url" id="ask-proj" class="projin" placeholder="https://claude.ai/project/…" value="${esc(p)}" spellcheck="false" autocomplete="off"><span class="help" id="ask-projmsg">${p ? 'Collegato: il pulsante qui sopra apre questo progetto.' : ''}</span></li>
+      </ol>
+      <p class="help">Quando aggiungi o cambi schede, o salvi le cartelle, nel progetto premi <b>Sync now</b> sul repository: così Claude legge la versione nuova.</p>
+    </details>
+  </div>`;
+  askUpdate();
+  card.scrollTop = 0;
+  document.title = 'Chiedi a Claude · Vocabolario matematico';
+}
+function askUpdate() {
+  const ta = $('#ask-text'); if (!ta) return;
+  store.set('vm.ask.' + askMode, ta.value);
+  $('#ask-pre').textContent = askPrompt(ta.value);
+  $('#ask-go').textContent = projUrl() ? 'Apri il progetto in Claude' : 'Apri in Claude';
+  $('#ask-go').disabled = $('#ask-copy').disabled = askMode === 'schede' && !ta.value.trim();
+}
+function askProj(v) {
+  const p = projOf(v), m = $('#ask-projmsg');
+  if (!v.trim()) { store.set('vm.claudeproj', ''); m.textContent = ''; }
+  else if (p) { store.set('vm.claudeproj', p); m.textContent = 'Collegato: il pulsante qui sopra apre questo progetto.'; }
+  else { store.set('vm.claudeproj', ''); m.textContent = 'Questo non sembra l\'indirizzo di un progetto: deve iniziare con https://claude.ai/project/'; }
+  $('#ask-setup summary').textContent = 'Il tuo progetto in Claude ' + (p ? '(collegato)' : '(consigliato, si prepara una volta)');
+  askUpdate();
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.append(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
+}
+function askMsg(text, err) { const m = $('#ask-msg'); if (m) { m.className = 'msg' + (err ? ' err' : ''); m.textContent = text; } }
+async function askGo(open) {
+  const p = askPrompt($('#ask-text').value), proj = projUrl(), fits = !proj && encodeURIComponent(p).length <= ASK_URL_MAX;
+  const copied = await copyText(p);
+  if (!open) return askMsg(copied ? 'Domanda copiata: incollala in Claude con ⌘V (Ctrl+V su Windows).' : 'Non riesco a copiarla: apri «Vedi la domanda», selezionala e copiala a mano.', !copied);
+  window.open(proj || 'https://claude.ai/new' + (fits ? '?q=' + encodeURIComponent(p) : ''), '_blank', 'noopener');
+  if (!copied) return askMsg(fits ? 'Ho aperto Claude con la domanda già scritta: controllala e premi Invio.' : 'Ho aperto Claude, ma non riesco a copiare la domanda: apri «Vedi la domanda», selezionala e copiala a mano.', !fits);
+  askMsg(proj ? 'Ho aperto il tuo progetto e copiato la domanda: incollala con ⌘V (Ctrl+V su Windows) e premi Invio.'
+    : fits ? 'Ho aperto Claude con la domanda già scritta: controllala e premi Invio. Se non la vedi, è anche copiata: incollala con ⌘V.'
+    : 'La domanda è lunga, quindi l\'ho copiata: in Claude incollala con ⌘V (Ctrl+V su Windows) e premi Invio.');
 }
 
 /* ================= modifiche in sospeso e salvataggio ================= */
@@ -778,6 +911,8 @@ async function saveCard(force) {
   }
 }
 sheet.addEventListener('input', e => {
+  if (e.target.id === 'ask-text') { askUpdate(); return; }
+  if (e.target.id === 'ask-proj') { askProj(e.target.value); return; }
   if (!ed || !e.target.closest('.edit')) return;
   clearTimeout(ed.timer); ed.timer = setTimeout(() => { if (e.target.id === 'ed-body') renderPreview(); keepDraft(); }, 200);
 });
@@ -1089,6 +1224,9 @@ document.addEventListener('click', e => {
     openList({ folder: k });
     if (isPhone()) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  else if (t.dataset.askmode) { askMode = t.dataset.askmode; store.set('vm.askmode', askMode); showAsk(); $('#ask-text').focus(); }
+  else if (t.id === 'ask-go' || t.id === 'ask-copy') askGo(t.id === 'ask-go');
+  else if (t.dataset.copy) copyText($('#' + t.dataset.copy).textContent).then(ok => toast(ok ? 'Copiato.' : 'Non riesco a copiare: selezionalo a mano.'));
   else if (t.dataset.qdeep) { qdeep = t.dataset.qdeep === '1'; store.set('vm.qdeep', qdeep); setPh(); renderList(); }
   else if (t.dataset.movecard) moveCardDialog(t.dataset.movecard);
   else if (t.dataset.more != null) { menuOpen = menuOpen === t.dataset.more ? null : t.dataset.more; refresh(); }
@@ -1132,7 +1270,7 @@ function route() {
   ed = null;
   const h = decodeURIComponent(location.hash.slice(1));
   sheet.classList.toggle('wide', h === 'mappa');
-  if (h === 'come-si-usa') showGuide(); else if (h === 'mappa') renderMap(); else if (h && byId[h]) show(h); else renderList();
+  if (h === 'come-si-usa') showGuide(); else if (h === 'chiedi') showAsk(); else if (h === 'mappa') renderMap(); else if (h && byId[h]) show(h); else renderList();
   if (mode === 'map') renderMapRail();
 }
 /* barra a sinistra: chiusa = schermo intero; la scelta resta per le visite successive */

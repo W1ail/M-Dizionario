@@ -269,6 +269,19 @@ textarea#ed-body:focus{outline:none;border-color:var(--link)}
 
 /* ---------- guida ---------- */
 .guide{max-width:760px;font-size:15px;line-height:1.6}
+.ask textarea{width:100%;min-height:130px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:15px/1.5 inherit;font-family:inherit;resize:vertical}
+.ask textarea:focus{outline:none;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 20%,transparent)}
+.ask .row2{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.ask .sbtn:disabled{opacity:.5;cursor:default}
+.ask .msg{min-height:1.4em;font-size:13.5px;color:var(--addink);margin:6px 0}
+.askprev{margin:10px 0}
+.askprev summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.ask .msg.err{color:var(--red)}
+.steps{padding-left:1.3em;font-size:14px}
+.steps li{margin:8px 0}
+.steps pre{margin:6px 0;padding:8px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+
+.askprev pre{white-space:pre-wrap;max-height:340px;overflow:auto;margin:8px 0 0;padding:10px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .guide h2{font-size:24px;font-weight:600;margin:0 0 8px}
 .guide h3{font-size:16px;font-weight:600;margin:24px 0 4px;padding-top:12px;border-top:1px solid var(--line2)}
 .guide li{margin:4px 0}
@@ -335,3 +348,5 @@ textarea#ed-body,.preview{min-height:260px}
 .railbtn{display:none}
 }
 @media(prefers-reduced-motion:reduce){.chev,.toast{transition:none}}
+.projin{display:block;width:100%;height:34px;margin:6px 0 4px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
+.steps pre{max-height:220px;overflow:auto}
