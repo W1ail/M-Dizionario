@@ -826,8 +826,8 @@ function moveCardDialog(id) {
 }
 function openGitHub(thenSave) {
   const cfg = ghCfg(), repoName = (cfg.repo.split('/')[1] || 'vocabolario-matematico');
-  const link = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Vocabolario matematico', description: 'Salva le cartelle dal sito del vocabolario', expires_in: '366', contents: 'write' });
-  modal(`<div class="dh"><h2 id="dlg-title">Collega GitHub a questo browser</h2><p>Serve solo per salvare le cartelle: per leggere e cercare non c'è bisogno. Lo fai una volta per ogni dispositivo.</p></div>
+  const link = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Vocabolario matematico', description: 'Salva cartelle e schede dal sito del vocabolario', expires_in: '366', contents: 'write' });
+  modal(`<div class="dh"><h2 id="dlg-title">Collega GitHub a questo browser</h2><p>Serve solo per salvare dal sito (cartelle e modifiche alle schede): per leggere e cercare non c'è bisogno. Lo fai una volta per ogni dispositivo.</p></div>
     <div class="db">
       <ol>
         <li>Apri <a href="${esc(link)}" target="_blank" rel="noopener">questa pagina di GitHub</a> (entra con il tuo account se te lo chiede). Nome, durata e permesso sono già compilati.</li>
