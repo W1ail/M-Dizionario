@@ -614,9 +614,8 @@ Rispondi sempre in italiano, in modo semplice, con le formule in LaTeX.`;
 /* --- la domanda --- */
 function askPrompt(text) {
   const u = siteUrl(), t = text.trim();
-  if (projUrl()) return askMode === 'cartelle'
-    ? `Leggi le mie schede e cartelle.md e consigliami come riordinare le cartelle perché sia facile ritrovare gli argomenti.${t ? `\n\nCosa vorrei: ${t}` : ''}`
-    : `Quali delle mie schede mi servono per questo problema?\n\n${t}`;
+  // con il progetto basta il problema; per le cartelle mando sempre l'elenco completo (titoli, cartelle, parole chiave), che è leggero
+  if (projUrl() && askMode === 'schede') return `Quali delle mie schede mi servono per questo problema?\n\n${t}`;
   const line = (c, n) => `- ${c.title}${u ? ` (${u}#${c.id})` : ''}\n  cartella: ${where(c)}; parole chiave: ${c.tags.join(', ') || '-'}${c.voci.length ? '; altri nomi: ' + c.voci.join(', ') : ''}${n ? '\n  inizio del testo: ' + excerpt(c, n) : ''}`;
   const intro = 'Ti scrivo dal mio «Vocabolario matematico»: le schede che ho ricavato dai miei appunti di matematica, una per argomento.';
   const head = askMode === 'cartelle'
