@@ -5,6 +5,7 @@ titolo: Due poligoni diversi inscritti nella stessa circonferenza (E)
 indice: Poligoni inscritti nella stessa circonferenza
 quaderno: Matematica 5
 pagine: 148
+tipo: esercizio
 cartella: Geometria / Poligoni regolari
 tag: [esercizio, poligoni regolari, poligoni inscritti, circonferenza, raggio, angolo al centro, area, confronto di aree]
 voci: [Due poligoni nella stessa circonferenza, Confrontare le aree di due poligoni inscritti, Poligoni inscritti nello stesso cerchio]

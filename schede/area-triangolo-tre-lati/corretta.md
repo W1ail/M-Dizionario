@@ -5,6 +5,7 @@ titolo: Esercizio: tre lati di un triangolo e chiede l'area
 indice: Area di un triangolo dati i tre lati
 quaderno: Matematica 5
 pagine: 139
+tipo: esercizio
 cartella: Trigonometria
 tag: [triangolo, area, tre lati, teorema di Carnot, teorema del coseno, seno, coseno, esercizio]
 voci: [Area di un triangolo con i tre lati, Teorema di Carnot, Teorema del coseno, Area del triangolo con il seno, Tre lati di un triangolo (area)]

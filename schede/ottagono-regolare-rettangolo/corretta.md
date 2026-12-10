@@ -5,6 +5,7 @@ titolo: Dato un ottagono regolare di lato L, il rettangolo che ha due lati coinc
 indice: Ottagono regolare e rettangolo (area)
 quaderno: Matematica 5
 pagine: 148-149
+tipo: esercizio
 cartella: Geometria / Poligoni regolari
 tag: [esercizio, ottagono regolare, rettangolo, area, metodo dei bordi, scomporre la figura, triangoli notevoli, 45-45-90, poligoni regolari]
 voci: [Metodo dei bordi, Ottagono regolare e rettangolo, Area con il metodo dei bordi, Scomporre un poligono regolare in figure notevoli]

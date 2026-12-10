@@ -70,10 +70,13 @@ function indexName(t) {
   const n = String(t).replace(/^[^-–—]{1,40}?\s+[-–—]\s+(?=\S)/, '').trim() || String(t);
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
+// Teoria o esercizio: «tipo: esercizio» nell'intestazione di corretta.md; senza il campo la scheda è di teoria.
+const isEx = m => /^eserciz/.test(norm(m.tipo || ''));
+const exPill = '<span class="expill">Esercizio</span>';
 const cards = Object.entries(topics).map(([id, v]) => {
   const main = v.corretta || v.letterale || Object.values(v)[0], m = main.meta;
   return { id, title: main.title, name: indexName(m.indice || main.title), versions: v, main, baseFolder: segs(m.cartella).join('/'), tags: arr(m.tag), voci: arr(m.voci),
-    nb: main.nb, pg: main.pg, fonte: main.fonte, links: arr(m.collegate), date: m.aggiornata || '' };
+    nb: main.nb, pg: main.pg, fonte: main.fonte, links: arr(m.collegate), date: m.aggiornata || '', ex: isEx(m) };
 }).sort((a, b) => byIt(a.title, b.title));
 const byId = Object.fromEntries(cards.map(c => [c.id, c]));
 
@@ -84,7 +87,7 @@ const plain = b => b.replace(/^## (Dal quaderno|Note di trascrizione)[\s\S]*$/m,
   .replace(/\\([a-zA-Z]+)/g, ' $1 ').replace(/[${}\\*#|_>`&]/g, ' ').replace(/\s+/g, ' ').trim();
 for (const c of cards) {
   c.plain = (plain(accept(c.versions.corretta?.body || '')) + ' ' + plain(c.versions.letterale?.body || '')).trim();
-  c.n = { t: norm(c.title + ' ' + (c.versions.letterale?.title || '')), v: norm(c.voci.join(' · ')), g: norm(c.tags.join(' · ')), b: norm(c.plain) };
+  c.n = { t: norm(c.title + ' ' + (c.versions.letterale?.title || '') + (c.ex ? ' · esercizio' : '')), v: norm(c.voci.join(' · ')), g: norm(c.tags.join(' · ')), b: norm(c.plain) };
 }
 const entries = [];
 for (const c of cards) entries.push({ label: c.name, id: c.id });
@@ -239,7 +242,8 @@ function refresh() {
 
 /* ================= viste dell'indice ================= */
 let cur = null, view = 'list', mode = store.get('vm.mode', 'az'), ver = store.get('vm.v', 'corretta'), editing = false, menuOpen = null, hits = [];
-let filt = { folder: null, tag: null }, sort = { col: null, dir: 1 };
+let filt = { folder: null, tag: null }, sort = { col: null, dir: 1 }, tipo = store.get('vm.tipo', 'tutto');
+const TIPI = { tutto: 'Tutto', teoria: 'Teoria', esercizi: 'Esercizi' };
 const closed = new Set(store.get('vm.closed', []));
 const folderSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 const chev = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
@@ -247,7 +251,7 @@ const grip = '<svg class="grip" width="10" height="16" viewBox="0 0 12 18" fill=
 const dots = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 const moveSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6m-2.5-2.5L16 13l-2.5 2.5"/></svg>';
 
-const entryBtn = e => { const h = qhit ? qhit.ids.has(e.id) : null; return `<button type="button" class="entry${e.alias ? ' alias' : ''}${e.id === cur && !e.alias ? ' cur' : ''}${h === true ? ' hit' : h === false ? ' miss' : ''}" data-id="${esc(e.id)}">${h ? hl(e.label, qhit.toks) : esc(e.label)}${e.alias ? `<span class="see">→ ${esc(byId[e.id].title)}</span>` : ''}</button>`; };
+const entryBtn = e => { const h = qhit ? qhit.ids.has(e.id) : null, x = !e.alias && byId[e.id]?.ex; return `<button type="button" class="entry${x ? ' ex' : ''}${e.alias ? ' alias' : ''}${e.id === cur && !e.alias ? ' cur' : ''}${h === true ? ' hit' : h === false ? ' miss' : ''}" data-id="${esc(e.id)}">${h ? hl(e.label, qhit.toks) : esc(e.label)}${x ? '<span class="exs" title="Esercizio">Es.</span>' : ''}${e.alias ? `<span class="see">→ ${esc(byId[e.id].title)}</span>` : ''}</button>`; };
 
 function renderAZ() {
   const groups = {};
@@ -371,6 +375,7 @@ function listRows() {
   if (qv) { const r = search(qv); toks = r.toks; rows = r.res; } else rows = cards.map(c => ({ c, score: 0, where: [] }));
   if (filt.folder != null) rows = rows.filter(r => filt.folder === '' ? !(S.place[r.c.id] || '') : under(S.place[r.c.id] || '', filt.folder));
   if (filt.tag) rows = rows.filter(r => r.c.tags.some(t => norm(t) === norm(filt.tag)));
+  if (tipo !== 'tutto') rows = rows.filter(r => r.c.ex === (tipo === 'esercizi'));
   const col = COLS.find(x => x.id === sort.col);
   if (col) rows.sort((a, b) => sort.dir * String(col.key(a.c)).localeCompare(String(col.key(b.c)), 'it', { numeric: true, sensitivity: 'base' }) || byIt(a.c.title, b.c.title));
   else if (qv) rows.sort((a, b) => b.score - a.score || byIt(a.c.title, b.c.title));
@@ -381,7 +386,9 @@ function renderList() {
   view = 'list'; cur = null;
   document.body.classList.toggle('searching', !!q.value.trim());
   const { rows, toks, qv } = listRows(); hits = rows;
-  const title = qv ? 'Risultati della ricerca' : filt.folder != null ? (filt.folder ? pretty(filt.folder) : 'Fuori dalle cartelle') : filt.tag ? 'Parola chiave: ' + filt.tag : 'Tutte le schede';
+  const title = qv ? 'Risultati della ricerca' : filt.folder != null ? (filt.folder ? pretty(filt.folder) : 'Fuori dalle cartelle') : filt.tag ? 'Parola chiave: ' + filt.tag : tipo === 'teoria' ? 'Teoria' : tipo === 'esercizi' ? 'Esercizi' : 'Tutte le schede';
+  const nEx = cards.filter(c => c.ex).length;
+  const tbar = `<div class="qbar"><div class="seg" role="group" aria-label="Teoria o esercizi">${Object.entries(TIPI).map(([k, l]) => `<button type="button" data-tipo="${k}" aria-pressed="${tipo === k}">${l} <span class="n">${k === 'tutto' ? cards.length : k === 'esercizi' ? nEx : cards.length - nEx}</span></button>`).join('')}</div></div>`;
   const chips = [];
   if (qv) chips.push(`<span class="fchip">Ricerca: «${esc(qv)}»<button type="button" data-clear="q" aria-label="Togli la ricerca">×</button></span>`);
   if (filt.folder != null) chips.push(`<span class="fchip">Cartella: ${esc(filt.folder ? pretty(filt.folder) : 'fuori dalle cartelle')}<button type="button" data-clear="folder" aria-label="Togli il filtro cartella">×</button></span>`);
@@ -389,7 +396,7 @@ function renderList() {
   const th = COLS.map(c => `<th${sort.col === c.id ? ` aria-sort="${sort.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${c.id}">${c.label}${sort.col === c.id ? (sort.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
   const body = rows.map(r => {
     const c = r.c, sn = qv && qdeep ? snippet(c, toks) : '';
-    return `<tr data-open="${esc(c.id)}"><td class="t"><a href="#${esc(c.id)}">${qv ? hl(c.title, toks) : esc(c.title)}</a>${sn ? `<span class="snip">${sn}</span>` : ''}${qv && qdeep ? `<span class="where">trovato in: ${esc(r.where.join(', '))}</span>` : ''}</td>`
+    return `<tr data-open="${esc(c.id)}"${c.ex ? ' class="ex"' : ''}><td class="t">${c.ex ? exPill : ''}<a href="#${esc(c.id)}">${qv ? hl(c.title, toks) : esc(c.title)}</a>${sn ? `<span class="snip">${sn}</span>` : ''}${qv && qdeep ? `<span class="where">trovato in: ${esc(r.where.join(', '))}</span>` : ''}</td>`
       + `<td data-l="Cartella">${qv ? hl(pretty(S.place[c.id] || ''), toks) : esc(pretty(S.place[c.id] || ''))}</td><td class="nw" data-l="Fonte">${c.nb ? esc(c.nb) : ''}${c.nb && c.pg ? '<br>' : ''}${c.pg ? `<span class="pg">${esc(pagLabel(c.pg))}</span>` : ''}</td>`
       + `<td><div class="tags">${c.tags.map(t => `<button type="button" class="tag" data-tag="${esc(t)}">${qv && qdeep ? hl(t, toks) : esc(t)}</button>`).join('')}</div></td>`
       + `<td class="nw" data-l="Aggiornata">${esc(fmtShort(c.date))}</td></tr>`;
@@ -397,11 +404,11 @@ function renderList() {
   const fh = qv ? findFolders({ ids: new Set(rows.map(r => r.c.id)), toks }) : null;
   const empty = !rows.length && fh?.folders.size ? `<p class="notice">Nessuna scheda trovata, ma ${fh.folders.size === 1 ? 'una cartella ha' : fh.folders.size + ' cartelle hanno'} questo nome: è evidenziata a sinistra, nella linguetta «Cartelle».${qdeep ? '' : ' <button type="button" class="sbtn" data-qdeep="1">Cerca anche nel testo</button>'}</p>`
     : !rows.length ? (qv && !qdeep ? `<p class="notice">Nessun titolo e nessuna cartella contiene «${esc(qv)}». <button type="button" class="sbtn" data-qdeep="1">Cerca anche nel testo</button></p>`
-    : `<p class="notice">Nessuna scheda trovata${qv ? ` per «${esc(qv)}»` : ''}. Prova con un'altra parola o togli un filtro.</p>`) : '';
+    : `<p class="notice">Nessuna scheda trovata${qv ? ` per «${esc(qv)}»` : ''}${tipo !== 'tutto' ? ` tra ${tipo === 'teoria' ? 'la teoria' : 'gli esercizi'}` : ''}. Prova con un'altra parola o togli un filtro.</p>`) : '';
   const qbar = qv ? `<div class="qbar"><span class="muted">Cerca in:</span><div class="seg" role="group" aria-label="Dove cercare"><button type="button" data-qdeep="0" aria-pressed="${!qdeep}">Titoli e cartelle</button><button type="button" data-qdeep="1" aria-pressed="${qdeep}" title="Anche negli altri nomi, nelle parole chiave e nel testo delle schede">Anche nel testo</button></div></div>` : '';
   const first = !store.get('vm.guide', 0) && !qv && filt.folder == null && !filt.tag ? '<p class="notice">Prima volta qui? Leggi <a href="#come-si-usa">Come si usa</a>: due minuti e sai tutto.</p>' : '';
   sheet.innerHTML = `${first}<div class="listhead"><h2>${esc(title)}</h2><span class="muted">${rows.length === 1 ? '1 scheda' : rows.length + ' schede'}${qv && rows.length ? ' · Invio apre la prima' : ''}</span></div>
-    ${qbar}${chips.length ? `<div class="filters">${chips.join('')}</div>` : ''}${empty}
+    ${tbar}${qbar}${chips.length ? `<div class="filters">${chips.join('')}</div>` : ''}${empty}
     ${rows.length ? `<table class="tbl"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>` : ''}`;
   document.title = 'Vocabolario matematico';
   for (const b of pane.querySelectorAll('.entry.cur')) b.classList.remove('cur');
@@ -484,6 +491,7 @@ function show(id) {
   const links = c.links.filter(l => byId[l]);
   const gh = ghCfg(), br = encodeURIComponent(gh.branch || 'main');
   const rows = [
+    ['Tipo', c.ex ? 'Esercizio' : 'Teoria'],
     ['Cartella', `<span id="rec-folder">${recFolderHtml(c)}</span>`],
     c.nb && ['Quaderno', esc(c.nb)],
     c.pg && ['Pagine', `<span class="pg">${esc(pagLabel(c.pg))}</span>`],
@@ -502,7 +510,7 @@ function show(id) {
   }[v];
   sheet.innerHTML = `<div class="rec">
     <button type="button" class="back" data-back="1">← Elenco delle schede</button>
-    <div class="rhead"><div class="rtitle"><h2>${esc(c.title)}</h2>${srcHtml(c)}</div><button type="button" class="sbtn" data-edit="${esc(c.id)}">${penSvg}Modifica</button></div>
+    <div class="rhead"><div class="rtitle${c.ex ? ' ex' : ''}">${c.ex ? exPill : ''}<h2>${esc(c.title)}</h2>${srcHtml(c)}</div><button type="button" class="sbtn" data-edit="${esc(c.id)}">${penSvg}Modifica</button></div>
     ${['corretta', 'letterale'].some(k => store.get(draftKey(c.id, k), null)) ? `<p class="notice">Hai una modifica non salvata di questa scheda. <button type="button" class="lnk" data-edit="${esc(c.id)}">Riprendila</button></p>` : ''}
     <div class="vbar"><b>Testo</b>${nVers > 1 ? `<div class="seg" role="group" aria-label="Versione del testo">${Object.keys(VERS).filter(k => has[k]).map(k => `<button type="button" data-ver="${k}" aria-pressed="${k === v}">${VERS[k]}</button>`).join('')}</div>` : `<span class="muted">${VERS[v]}</span>`}</div>
     <p class="legend">${legend}</p>
@@ -534,6 +542,7 @@ function showGuide() {
     <li><b>Barra di ricerca</b> in alto (o tasto <kbd>/</kbd>): scrivi una o più parole («equazioni basi»). Di solito cerca <b>nei titoli e nei nomi delle cartelle</b>; sopra i risultati puoi scegliere <b>Anche nel testo</b> per cercare anche nelle parole chiave, negli altri nomi e nel testo delle schede. L'elenco mostra solo le schede trovate, con le lettere cercate evidenziate; a sinistra sono evidenziati anche i titoli nell'indice A–Z e le cartelle nella linguetta Cartelle. <kbd>Invio</kbd> apre la prima, <kbd>Esc</kbd> cancella.</li>
     <li><b>Indice A–Z</b> a sinistra: un argomento per riga, in ordine alfabetico per nome (per esempio «Equazioni a basi diverse» sta sotto la E). Le lettere in alto portano alla lettera.</li>
     <li><b>Cartelle</b> a sinistra: clicca il nome di una cartella per vedere nell'elenco solo le sue schede; la freccia la apre e la chiude.</li>
+    <li>Sopra l'elenco scegli <b>Tutto</b>, <b>Teoria</b> o <b>Esercizi</b>. Gli esercizi si riconoscono ovunque: titolo viola ed etichetta <span class="expill">Esercizio</span> (nell'indice, <span class="exs">Es.</span>).</li>
     <li>Nell'elenco clicca il titolo di una colonna per ordinare (per titolo, cartella, quaderno e pagine, data). I filtri attivi compaiono sopra la tabella: la × li toglie.</li>
   </ul>
 
@@ -562,7 +571,7 @@ function showGuide() {
   <h3>5. Modificare una scheda</h3>
   <ul>
     <li>Apri la scheda e premi <b>Modifica</b>, accanto al titolo. Scegli se cambiare la versione <b>Corretta</b> o la <b>Letterale</b>.</li>
-    <li>Puoi cambiare titolo, quaderno, pagine, parole chiave, altri nomi, schede collegate e il testo. A destra vedi subito l'anteprima, con le formule.</li>
+    <li>Puoi cambiare titolo, tipo (teoria o esercizio), quaderno, pagine, parole chiave, altri nomi, schede collegate e il testo. A destra vedi subito l'anteprima, con le formule.</li>
     <li>Le formule si scrivono in LaTeX: <code>$x^2$</code> dentro una frase, <code>$$\frac{a}{b}$$</code> su una riga a parte.</li>
     <li>Mentre scrivi, la bozza resta salvata in questo browser: se chiudi la pagina la ritrovi. Premi <b>Salva su GitHub</b> quando hai finito.</li>
   </ul>
@@ -614,7 +623,7 @@ function projInstr() {
   return `Questo progetto è il mio «Vocabolario matematico»: schede ricavate dai miei appunti di matematica, una per argomento.
 
 Come sono fatti i file:
-- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, quaderno e pagine da cui viene, cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
+- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, tipo («tipo: esercizio» per gli esercizi, senza il campo è teoria), quaderno e pagine da cui viene, cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
 - schede/<nome>/letterale.md è la trascrizione parola per parola del quaderno: usala solo se te la chiedo.
 - cartelle.md è l'albero delle cartelle; ogni scheda dice la sua cartella nel campo «cartella».
 
@@ -634,7 +643,7 @@ function askPrompt(text) {
   const u = siteUrl(), t = text.trim();
   // con il progetto basta il problema; per le cartelle mando sempre l'elenco completo (titoli, cartelle, parole chiave), che è leggero
   if (projUrl() && askMode === 'schede') return `Quali delle mie schede mi servono per questo problema?\n\n${t}`;
-  const line = (c, n) => `- ${c.title}${u ? ` (${u}#${c.id})` : ''}\n  cartella: ${where(c)}; parole chiave: ${c.tags.join(', ') || '-'}${c.voci.length ? '; altri nomi: ' + c.voci.join(', ') : ''}${n ? '\n  inizio del testo: ' + excerpt(c, n) : ''}`;
+  const line = (c, n) => `- ${c.ex ? '[esercizio] ' : ''}${c.title}${u ? ` (${u}#${c.id})` : ''}\n  cartella: ${where(c)}; parole chiave: ${c.tags.join(', ') || '-'}${c.voci.length ? '; altri nomi: ' + c.voci.join(', ') : ''}${n ? '\n  inizio del testo: ' + excerpt(c, n) : ''}`;
   const intro = 'Ti scrivo dal mio «Vocabolario matematico»: le schede che ho ricavato dai miei appunti di matematica, una per argomento.';
   const head = askMode === 'cartelle'
     ? `${intro} Qui sotto ci sono le mie cartelle e le schede che contengono.${t ? `\n\nCosa vorrei: ${t}` : ''}\n\nConsigliami come riordinare le cartelle perché sia facile ritrovare gli argomenti: quali cartelle creare, rinominare, unire o spostare, e in quale cartella mettere ogni scheda. Dammi un elenco di passi semplici che posso fare da solo nella Mappa del sito, ognuno con il suo motivo. Rispondi in italiano.`
@@ -837,7 +846,7 @@ const draftKey = (id, v) => `vm.draft.${id}.${v}`;
 let ed = null; // { id, v, doc, timer }
 function editorFields(c, v) {
   const doc = c.versions[v], m = doc.meta, d = store.get(draftKey(c.id, v), null);
-  const f = { titolo: doc.title, quaderno: doc.nb, pagine: doc.pg, tag: arr(m.tag).join(', '), voci: arr(m.voci).join(', '), collegate: arr(m.collegate), ...(d?.f || {}) };
+  const f = { titolo: doc.title, tipo: isEx(m) ? 'esercizio' : 'teoria', quaderno: doc.nb, pagine: doc.pg, tag: arr(m.tag).join(', '), voci: arr(m.voci).join(', '), collegate: arr(m.collegate), ...(d?.f || {}) };
   return { f, body: d ? d.body : doc.body.replace(/^\n+/, ''), draft: d };
 }
 function showEditor(id, v) {
@@ -857,7 +866,8 @@ function showEditor(id, v) {
       <label class="field"><span>Titolo</span><input id="ed-titolo" value="${esc(f.titolo)}" autocomplete="off"></label>
       <label class="field"><span>Quaderno</span><input id="ed-quaderno" value="${esc(f.quaderno)}" autocomplete="off" placeholder="Matematica 5"></label>
       <label class="field"><span>Pagine <small>per esempio 136-137</small></span><input id="ed-pagine" value="${esc(f.pagine)}" autocomplete="off" inputmode="numeric" placeholder="136-137"></label>
-      ${full ? `<label class="field"><span>Parole chiave <small>separate da virgole</small></span><input id="ed-tag" value="${esc(f.tag)}" autocomplete="off"></label>
+      ${full ? `<label class="field"><span>Tipo</span><select id="ed-tipo"><option value="teoria"${f.tipo !== 'esercizio' ? ' selected' : ''}>Teoria</option><option value="esercizio"${f.tipo === 'esercizio' ? ' selected' : ''}>Esercizio</option></select></label>
+      <label class="field"><span>Parole chiave <small>separate da virgole</small></span><input id="ed-tag" value="${esc(f.tag)}" autocomplete="off"></label>
       <label class="field"><span>Altri nomi <small>separati da virgole, servono alla ricerca</small></span><input id="ed-voci" value="${esc(f.voci)}" autocomplete="off"></label>
       ${others.length ? `<fieldset class="links"><span>Schede collegate</span>${others.map(o => `<label class="check"><input type="checkbox" value="${esc(o.id)}"${f.collegate.includes(o.id) ? ' checked' : ''}> ${esc(o.title)}</label>`).join('')}</fieldset>` : ''}` : ''}
     </div>
@@ -876,7 +886,7 @@ function showEditor(id, v) {
 function readEditor() {
   const g = id => $(id)?.value ?? '';
   return {
-    f: { titolo: g('#ed-titolo').trim(), quaderno: g('#ed-quaderno').trim(), pagine: g('#ed-pagine').trim().replace(/\s*[–-]\s*/g, '-'), tag: g('#ed-tag'), voci: g('#ed-voci'),
+    f: { titolo: g('#ed-titolo').trim(), tipo: g('#ed-tipo') || 'teoria', quaderno: g('#ed-quaderno').trim(), pagine: g('#ed-pagine').trim().replace(/\s*[–-]\s*/g, '-'), tag: g('#ed-tag'), voci: g('#ed-voci'),
       collegate: [...sheet.querySelectorAll('.links input:checked')].map(i => i.value) },
     body: g('#ed-body'),
   };
@@ -889,7 +899,7 @@ function keepDraft() {
   if (!ed) return;
   const d = readEditor(), c = byId[ed.id], orig = editorFields(c, ed.v);
   const doc = ed.doc, same = d.body.replace(/\s+$/, '') === doc.body.replace(/^\n+/, '').replace(/\s+$/, '') && d.f.titolo === doc.title && d.f.quaderno === doc.nb && d.f.pagine === doc.pg
-    && (!$('#ed-tag') || (listOf(d.f.tag).join() === arr(doc.meta.tag).join() && listOf(d.f.voci).join() === arr(doc.meta.voci).join() && d.f.collegate.join() === arr(doc.meta.collegate).join()));
+    && (!$('#ed-tag') || (d.f.tipo === (isEx(doc.meta) ? 'esercizio' : 'teoria') && listOf(d.f.tag).join() === arr(doc.meta.tag).join() && listOf(d.f.voci).join() === arr(doc.meta.voci).join() && d.f.collegate.join() === arr(doc.meta.collegate).join()));
   if (same) localStorage.removeItem(draftKey(ed.id, ed.v));
   else store.set(draftKey(ed.id, ed.v), { ...d, base: orig.draft?.base || doc.raw, at: Date.now() });
 }
@@ -897,7 +907,7 @@ function buildFile(text, d, full) {
   let t = setFront(text, 'titolo', d.f.titolo);
   // «pagine» e poi «quaderno»: se mancano finiscono sotto il titolo, in quest'ordine; il vecchio campo «fonte» si toglie
   t = setFront(t, 'pagine', d.f.pagine); t = setFront(t, 'quaderno', d.f.quaderno); t = setFront(t, 'fonte', '');
-  if (full) { t = setFront(t, 'tag', listOf(d.f.tag)); t = setFront(t, 'voci', listOf(d.f.voci)); t = setFront(t, 'collegate', d.f.collegate); }
+  if (full) { t = setFront(t, 'tipo', d.f.tipo === 'esercizio' ? 'esercizio' : ''); t = setFront(t, 'tag', listOf(d.f.tag)); t = setFront(t, 'voci', listOf(d.f.voci)); t = setFront(t, 'collegate', d.f.collegate); }
   if (/^aggiornata\s*:/m.test(t.split(/\n---/)[0]) || full) t = setFront(t, 'aggiornata', today());
   return setBody(t, d.body);
 }
@@ -1088,7 +1098,7 @@ function renderMap() {
   const path = ([x1, y1, x2, y2]) => { const m = (y1 + y2) / 2; return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}"/>`; };
   const node = n => {
     const st = `left:${n.cx - n.w / 2}px;top:${n.y}px;width:${n.w}px;height:${H}px`;
-    if (n.t === 'leaf') return `<div class="mn leaf" draggable="true" data-card="${esc(n.c.id)}" style="${st}"><button type="button" class="mlink" data-id="${esc(n.c.id)}" title="${esc(n.c.title)}">${docSvg}<span>${esc(n.c.title)}</span></button></div>`;
+    if (n.t === 'leaf') return `<div class="mn leaf${n.c.ex ? ' ex' : ''}" draggable="true" data-card="${esc(n.c.id)}" style="${st}"><button type="button" class="mlink" data-id="${esc(n.c.id)}" title="${esc(n.c.title)}">${docSvg}<span>${esc(n.c.title)}</span></button></div>`;
     if (n.t === 'root') return `<div class="mn root" style="${st}"><span class="mname">Vocabolario</span><span class="ct">${n.n}</span><button type="button" class="more" data-act="new" data-key="" title="Nuova cartella al primo livello" aria-label="Nuova cartella al primo livello">+</button></div>`;
     const L = locate(S.root, n.key);
     return `<div class="mn folder${mapSel === n.key ? ' sel' : ''}" draggable="true" data-key="${esc(n.key)}" style="${st}">`
@@ -1246,6 +1256,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.askmode) { askMode = t.dataset.askmode; store.set('vm.askmode', askMode); showAsk(); $('#ask-text').focus(); }
   else if (t.id === 'ask-go' || t.id === 'ask-copy') askGo(t.id === 'ask-go');
   else if (t.dataset.copy) copyText($('#' + t.dataset.copy).textContent).then(ok => toast(ok ? 'Copiato.' : 'Non riesco a copiare: selezionalo a mano.'));
+  else if (t.dataset.tipo) { tipo = t.dataset.tipo; store.set('vm.tipo', tipo); renderList(); }
   else if (t.dataset.qdeep) { qdeep = t.dataset.qdeep === '1'; store.set('vm.qdeep', qdeep); setPh(); renderList(); }
   else if (t.dataset.movecard) moveCardDialog(t.dataset.movecard);
   else if (t.dataset.more != null) { menuOpen = menuOpen === t.dataset.more ? null : t.dataset.more; refresh(); }

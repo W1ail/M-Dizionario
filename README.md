@@ -41,6 +41,8 @@ Nell'indice A–Z ogni argomento compare una volta sola, col titolo senza l'etic
 
 `quaderno` è il nome del quaderno da cui viene l'argomento, `pagine` le sue pagine (una sola, `139`, oppure da-a, `136-137`). Nel sito le pagine compaiono in verde sotto il titolo, accanto al nome del quaderno. Le schede più vecchie potevano avere `fonte: Quaderno p. 129`: il sito ne legge ancora le pagine.
 
+`tipo: esercizio` segna le schede che commentano un esercizio: nel sito hanno il titolo viola e l'etichetta «Esercizio», e sopra l'elenco si sceglie Tutto, Teoria o Esercizi. Senza il campo la scheda è di teoria.
+
 `letterale.md` basta che abbia `id`, `versione: letterale`, `titolo` (il titolo rosso così com'è), `quaderno` e `pagine`.
 
 ## Segni usati nel testo
@@ -58,7 +60,7 @@ Dal sito: Cartelle › Modifica, oppure la vista Mappa (l'albero disegnato), poi
 
 ## Modificare una scheda dal sito
 
-Nella scheda, «Modifica» apre titolo, quaderno, pagine, parole chiave, altri nomi, schede collegate e testo (versione corretta o letterale), con anteprima delle formule. «Salva su GitHub» riscrive solo quel file e aggiorna `aggiornata:`. Se nel frattempo il file è cambiato su GitHub, il sito chiede prima di sovrascrivere (la versione precedente resta comunque nella cronologia).
+Nella scheda, «Modifica» apre titolo, tipo, quaderno, pagine, parole chiave, altri nomi, schede collegate e testo (versione corretta o letterale), con anteprima delle formule. «Salva su GitHub» riscrive solo quel file e aggiorna `aggiornata:`. Se nel frattempo il file è cambiato su GitHub, il sito chiede prima di sovrascrivere (la versione precedente resta comunque nella cronologia).
 
 ## Pubblicazione
 
