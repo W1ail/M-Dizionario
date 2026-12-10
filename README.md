@@ -27,10 +27,11 @@ I dati sono solo questi file di testo. GitHub conserva ogni versione di ogni fil
 id: nome-della-cartella
 versione: corretta
 titolo: Memorandum - Equazioni a basi diverse
+quaderno: Matematica 5
+pagine: 128-129
 cartella: Analisi / Funzioni / Monotonia
 tag: [parola, altra parola]
 voci: [Altri nomi con cui trovarla con la ricerca]
-fonte: Quaderno p. 129
 collegate: [id-di-un-altro-argomento]
 aggiornata: 2026-12-05
 ---
@@ -38,7 +39,9 @@ aggiornata: 2026-12-05
 
 Nell'indice A–Z ogni argomento compare una volta sola, col titolo senza l'etichetta iniziale: «Memorandum - Equazioni a basi diverse» sta sotto la E come «Equazioni a basi diverse». Per scegliere un altro nome nell'indice si aggiunge `indice: Nome nell'indice`.
 
-`letterale.md` basta che abbia `id`, `versione: letterale`, `titolo` (il titolo rosso così com'è) e `fonte`.
+`quaderno` è il nome del quaderno da cui viene l'argomento, `pagine` le sue pagine (una sola, `139`, oppure da-a, `136-137`). Nel sito le pagine compaiono in verde sotto il titolo, accanto al nome del quaderno. Le schede più vecchie potevano avere `fonte: Quaderno p. 129`: il sito ne legge ancora le pagine.
+
+`letterale.md` basta che abbia `id`, `versione: letterale`, `titolo` (il titolo rosso così com'è), `quaderno` e `pagine`.
 
 ## Segni usati nel testo
 
@@ -55,7 +58,7 @@ Dal sito: Cartelle › Modifica, oppure la vista Mappa (l'albero disegnato), poi
 
 ## Modificare una scheda dal sito
 
-Nella scheda, «Modifica» apre titolo, fonte, parole chiave, altri nomi, schede collegate e testo (versione corretta o letterale), con anteprima delle formule. «Salva su GitHub» riscrive solo quel file e aggiorna `aggiornata:`. Se nel frattempo il file è cambiato su GitHub, il sito chiede prima di sovrascrivere (la versione precedente resta comunque nella cronologia).
+Nella scheda, «Modifica» apre titolo, quaderno, pagine, parole chiave, altri nomi, schede collegate e testo (versione corretta o letterale), con anteprima delle formule. «Salva su GitHub» riscrive solo quel file e aggiorna `aggiornata:`. Se nel frattempo il file è cambiato su GitHub, il sito chiede prima di sovrascrivere (la versione precedente resta comunque nella cronologia).
 
 ## Pubblicazione
 

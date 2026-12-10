@@ -41,9 +41,26 @@ const savedFiles = store.get('vm.saved-files', {}) || {};
 for (const p of Object.keys(savedFiles)) if ((BUILD.time && Date.parse(BUILD.time) > savedFiles[p].at) || Date.now() - savedFiles[p].at > 36e5) delete savedFiles[p];
 store.set('vm.saved-files', savedFiles);
 for (const f of files) if (savedFiles[f.file]) f.text = savedFiles[f.file].text;
+// Da dove viene la scheda: quaderno («quaderno: Matematica 5») e pagine («pagine: 136-137»).
+// Le schede scritte prima hanno solo «fonte: Quaderno p. 129»: da lì si prendono le pagine.
+function sourceOf(meta) {
+  let nb = String(meta.quaderno || '').trim(), pg = String(meta.pagine || '').trim();
+  const f = String(meta.fonte || '').trim();
+  if (f && !pg) {
+    const m = f.match(/^(.*?)[\s,]*\bp(?:ag(?:g|ina|ine)?)?\.?\s*(\d[\d\s,–-]*)$/i);
+    if (m) { pg = m[2].trim(); if (!nb && m[1] && !/^quaderno$/i.test(m[1].trim())) nb = m[1].trim(); }
+    else if (!nb) nb = f;
+  }
+  return { nb, pg: pg.replace(/\s*[–-]\s*/g, '-') };
+}
+const pagLabel = pg => pg ? (/[-,]/.test(pg) ? 'pagg. ' : 'pag. ') + pg.replace(/-/g, '–').replace(/\s*,\s*/g, ', ') : '';
+const fonteLabel = (nb, pg) => [nb, pagLabel(pg)].filter(Boolean).join(', ');
+const bookSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>';
+// riga verde sotto il titolo: pagine del quaderno e nome del quaderno
+const srcHtml = c => c.pg || c.nb ? `<p class="src">${c.pg ? `<span class="pg">${esc(pagLabel(c.pg))}</span>` : ''}${c.nb ? `<span class="nb">${bookSvg}${esc(c.nb)}</span>` : ''}</p>` : '';
 const docs = files.filter(f => f.file.startsWith('schede/')).map(f => {
-  const { meta, body } = parseFront(f.text);
-  return { id: meta.id, ver: meta.versione || 'corretta', title: meta.titolo || meta.id, fonte: meta.fonte || '', meta, body, file: f.file, raw: f.text };
+  const { meta, body } = parseFront(f.text), { nb, pg } = sourceOf(meta);
+  return { id: meta.id, ver: meta.versione || 'corretta', title: meta.titolo || meta.id, nb, pg, fonte: fonteLabel(nb, pg), meta, body, file: f.file, raw: f.text };
 }).filter(d => d.id);
 const topics = {};
 for (const d of docs) (topics[d.id] ??= {})[d.ver] = d;
@@ -56,7 +73,7 @@ function indexName(t) {
 const cards = Object.entries(topics).map(([id, v]) => {
   const main = v.corretta || v.letterale || Object.values(v)[0], m = main.meta;
   return { id, title: main.title, name: indexName(m.indice || main.title), versions: v, main, baseFolder: segs(m.cartella).join('/'), tags: arr(m.tag), voci: arr(m.voci),
-    fonte: main.fonte, links: arr(m.collegate), date: m.aggiornata || '' };
+    nb: main.nb, pg: main.pg, fonte: main.fonte, links: arr(m.collegate), date: m.aggiornata || '' };
 }).sort((a, b) => byIt(a.title, b.title));
 const byId = Object.fromEntries(cards.map(c => [c.id, c]));
 
@@ -344,7 +361,7 @@ const fmtShort = d => { const [y, m, g] = String(d).split('-').map(Number); retu
 const COLS = [
   { id: 'titolo', label: 'Titolo', key: c => c.title },
   { id: 'cartella', label: 'Cartella', key: c => pretty(S.place[c.id] || '') },
-  { id: 'fonte', label: 'Fonte', key: c => c.fonte },
+  { id: 'fonte', label: 'Fonte', key: c => [c.nb, c.pg].join(' ') },
   { id: 'chiave', label: 'Parole chiave', key: c => c.tags.join(', ') },
   { id: 'data', label: 'Aggiornata', key: c => c.date },
 ];
@@ -373,7 +390,7 @@ function renderList() {
   const body = rows.map(r => {
     const c = r.c, sn = qv && qdeep ? snippet(c, toks) : '';
     return `<tr data-open="${esc(c.id)}"><td class="t"><a href="#${esc(c.id)}">${qv ? hl(c.title, toks) : esc(c.title)}</a>${sn ? `<span class="snip">${sn}</span>` : ''}${qv && qdeep ? `<span class="where">trovato in: ${esc(r.where.join(', '))}</span>` : ''}</td>`
-      + `<td data-l="Cartella">${qv ? hl(pretty(S.place[c.id] || ''), toks) : esc(pretty(S.place[c.id] || ''))}</td><td class="nw" data-l="Fonte">${esc(c.fonte)}</td>`
+      + `<td data-l="Cartella">${qv ? hl(pretty(S.place[c.id] || ''), toks) : esc(pretty(S.place[c.id] || ''))}</td><td class="nw" data-l="Fonte">${c.nb ? esc(c.nb) : ''}${c.nb && c.pg ? '<br>' : ''}${c.pg ? `<span class="pg">${esc(pagLabel(c.pg))}</span>` : ''}</td>`
       + `<td><div class="tags">${c.tags.map(t => `<button type="button" class="tag" data-tag="${esc(t)}">${qv && qdeep ? hl(t, toks) : esc(t)}</button>`).join('')}</div></td>`
       + `<td class="nw" data-l="Aggiornata">${esc(fmtShort(c.date))}</td></tr>`;
   }).join('');
@@ -468,7 +485,8 @@ function show(id) {
   const gh = ghCfg(), br = encodeURIComponent(gh.branch || 'main');
   const rows = [
     ['Cartella', `<span id="rec-folder">${recFolderHtml(c)}</span>`],
-    c.fonte && ['Fonte', esc(c.fonte)],
+    c.nb && ['Quaderno', esc(c.nb)],
+    c.pg && ['Pagine', `<span class="pg">${esc(pagLabel(c.pg))}</span>`],
     c.tags.length && ['Parole chiave', `<div class="tags">${c.tags.map(t => `<button type="button" class="tag" data-tag="${esc(t)}" title="Mostra tutte le schede con questa parola chiave">${esc(t)}</button>`).join('')}</div>`],
     c.voci.length && ['Altri nomi', esc(c.voci.join(' · '))],
     links.length && ['Schede collegate', `<ul class="list">${links.map(l => `<li><button type="button" class="lnk" data-id="${esc(l)}">${esc(byId[l].title)}</button></li>`).join('')}</ul>`],
@@ -484,7 +502,7 @@ function show(id) {
   }[v];
   sheet.innerHTML = `<div class="rec">
     <button type="button" class="back" data-back="1">← Elenco delle schede</button>
-    <div class="rhead"><h2>${esc(c.title)}</h2><button type="button" class="sbtn" data-edit="${esc(c.id)}">${penSvg}Modifica</button></div>
+    <div class="rhead"><div class="rtitle"><h2>${esc(c.title)}</h2>${srcHtml(c)}</div><button type="button" class="sbtn" data-edit="${esc(c.id)}">${penSvg}Modifica</button></div>
     ${['corretta', 'letterale'].some(k => store.get(draftKey(c.id, k), null)) ? `<p class="notice">Hai una modifica non salvata di questa scheda. <button type="button" class="lnk" data-edit="${esc(c.id)}">Riprendila</button></p>` : ''}
     <div class="vbar"><b>Testo</b>${nVers > 1 ? `<div class="seg" role="group" aria-label="Versione del testo">${Object.keys(VERS).filter(k => has[k]).map(k => `<button type="button" data-ver="${k}" aria-pressed="${k === v}">${VERS[k]}</button>`).join('')}</div>` : `<span class="muted">${VERS[v]}</span>`}</div>
     <p class="legend">${legend}</p>
@@ -516,13 +534,13 @@ function showGuide() {
     <li><b>Barra di ricerca</b> in alto (o tasto <kbd>/</kbd>): scrivi una o più parole («equazioni basi»). Di solito cerca <b>nei titoli e nei nomi delle cartelle</b>; sopra i risultati puoi scegliere <b>Anche nel testo</b> per cercare anche nelle parole chiave, negli altri nomi e nel testo delle schede. L'elenco mostra solo le schede trovate, con le lettere cercate evidenziate; a sinistra sono evidenziati anche i titoli nell'indice A–Z e le cartelle nella linguetta Cartelle. <kbd>Invio</kbd> apre la prima, <kbd>Esc</kbd> cancella.</li>
     <li><b>Indice A–Z</b> a sinistra: un argomento per riga, in ordine alfabetico per nome (per esempio «Equazioni a basi diverse» sta sotto la E). Le lettere in alto portano alla lettera.</li>
     <li><b>Cartelle</b> a sinistra: clicca il nome di una cartella per vedere nell'elenco solo le sue schede; la freccia la apre e la chiude.</li>
-    <li>Nell'elenco clicca il titolo di una colonna per ordinare (per titolo, cartella, fonte, data). I filtri attivi compaiono sopra la tabella: la × li toglie.</li>
+    <li>Nell'elenco clicca il titolo di una colonna per ordinare (per titolo, cartella, quaderno e pagine, data). I filtri attivi compaiono sopra la tabella: la × li toglie.</li>
   </ul>
 
   <h3>2. Leggere una scheda</h3>
   <ul>
     <li>Sotto il titolo c'è il testo, in tre versioni: <b>Corretta</b> è il testo sistemato da studiare; <b>Letterale</b> è esattamente quello che c'è sul quaderno; <b>Differenze</b> mostra cosa è cambiato tra le due (verde aggiunto, rosso tolto).</li>
-    <li>In fondo c'è <b>Dati della scheda</b> (si apre e si chiude cliccando il titolo): <b>cartella</b>, <b>fonte</b> (pagina del quaderno), <b>parole chiave</b> (cliccandone una vedi tutte le schede che ce l'hanno), <b>altri nomi</b> con cui la trovi nella ricerca, <b>schede collegate</b> (argomenti legati a questo), data dell'ultimo aggiornamento.</li>
+    <li>In fondo c'è <b>Dati della scheda</b> (si apre e si chiude cliccando il titolo): <b>cartella</b>, <b>quaderno</b> e <b>pagine</b> (le pagine sono anche in verde sotto il titolo), <b>parole chiave</b> (cliccandone una vedi tutte le schede che ce l'hanno), <b>altri nomi</b> con cui la trovi nella ricerca, <b>schede collegate</b> (argomenti legati a questo), data dell'ultimo aggiornamento.</li>
     <li>Il segno <span class="unc">?</span> vuol dire che una parola del quaderno è stata letta con dubbio.</li>
     <li>Per leggere a <b>schermo intero</b> premi la freccetta <b>‹</b> sul bordo della barra a sinistra: la barra si chiude. La freccetta <b>›</b> sul bordo sinistro della pagina la riapre. Il sito si ricorda la tua scelta.</li>
   </ul>
@@ -544,7 +562,7 @@ function showGuide() {
   <h3>5. Modificare una scheda</h3>
   <ul>
     <li>Apri la scheda e premi <b>Modifica</b>, accanto al titolo. Scegli se cambiare la versione <b>Corretta</b> o la <b>Letterale</b>.</li>
-    <li>Puoi cambiare titolo, fonte, parole chiave, altri nomi, schede collegate e il testo. A destra vedi subito l'anteprima, con le formule.</li>
+    <li>Puoi cambiare titolo, quaderno, pagine, parole chiave, altri nomi, schede collegate e il testo. A destra vedi subito l'anteprima, con le formule.</li>
     <li>Le formule si scrivono in LaTeX: <code>$x^2$</code> dentro una frase, <code>$$\frac{a}{b}$$</code> su una riga a parte.</li>
     <li>Mentre scrivi, la bozza resta salvata in questo browser: se chiudi la pagina la ritrovi. Premi <b>Salva su GitHub</b> quando hai finito.</li>
   </ul>
@@ -596,7 +614,7 @@ function projInstr() {
   return `Questo progetto è il mio «Vocabolario matematico»: schede ricavate dai miei appunti di matematica, una per argomento.
 
 Come sono fatti i file:
-- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
+- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, quaderno e pagine da cui viene, cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
 - schede/<nome>/letterale.md è la trascrizione parola per parola del quaderno: usala solo se te la chiedo.
 - cartelle.md è l'albero delle cartelle; ogni scheda dice la sua cartella nel campo «cartella».
 
@@ -819,7 +837,7 @@ const draftKey = (id, v) => `vm.draft.${id}.${v}`;
 let ed = null; // { id, v, doc, timer }
 function editorFields(c, v) {
   const doc = c.versions[v], m = doc.meta, d = store.get(draftKey(c.id, v), null);
-  const f = d?.f || { titolo: doc.title, fonte: doc.fonte, tag: arr(m.tag).join(', '), voci: arr(m.voci).join(', '), collegate: arr(m.collegate) };
+  const f = { titolo: doc.title, quaderno: doc.nb, pagine: doc.pg, tag: arr(m.tag).join(', '), voci: arr(m.voci).join(', '), collegate: arr(m.collegate), ...(d?.f || {}) };
   return { f, body: d ? d.body : doc.body.replace(/^\n+/, ''), draft: d };
 }
 function showEditor(id, v) {
@@ -837,7 +855,8 @@ function showEditor(id, v) {
     ${draft ? `<p class="notice">Ho ripreso la bozza non salvata del ${new Date(draft.at).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. <button type="button" class="lnk" id="ed-drop">Scarta la bozza</button></p>` : ''}
     <div class="form">
       <label class="field"><span>Titolo</span><input id="ed-titolo" value="${esc(f.titolo)}" autocomplete="off"></label>
-      <label class="field"><span>Fonte</span><input id="ed-fonte" value="${esc(f.fonte)}" autocomplete="off" placeholder="Quaderno p. …"></label>
+      <label class="field"><span>Quaderno</span><input id="ed-quaderno" value="${esc(f.quaderno)}" autocomplete="off" placeholder="Matematica 5"></label>
+      <label class="field"><span>Pagine <small>per esempio 136-137</small></span><input id="ed-pagine" value="${esc(f.pagine)}" autocomplete="off" inputmode="numeric" placeholder="136-137"></label>
       ${full ? `<label class="field"><span>Parole chiave <small>separate da virgole</small></span><input id="ed-tag" value="${esc(f.tag)}" autocomplete="off"></label>
       <label class="field"><span>Altri nomi <small>separati da virgole, servono alla ricerca</small></span><input id="ed-voci" value="${esc(f.voci)}" autocomplete="off"></label>
       ${others.length ? `<fieldset class="links"><span>Schede collegate</span>${others.map(o => `<label class="check"><input type="checkbox" value="${esc(o.id)}"${f.collegate.includes(o.id) ? ' checked' : ''}> ${esc(o.title)}</label>`).join('')}</fieldset>` : ''}` : ''}
@@ -857,7 +876,7 @@ function showEditor(id, v) {
 function readEditor() {
   const g = id => $(id)?.value ?? '';
   return {
-    f: { titolo: g('#ed-titolo').trim(), fonte: g('#ed-fonte').trim(), tag: g('#ed-tag'), voci: g('#ed-voci'),
+    f: { titolo: g('#ed-titolo').trim(), quaderno: g('#ed-quaderno').trim(), pagine: g('#ed-pagine').trim().replace(/\s*[–-]\s*/g, '-'), tag: g('#ed-tag'), voci: g('#ed-voci'),
       collegate: [...sheet.querySelectorAll('.links input:checked')].map(i => i.value) },
     body: g('#ed-body'),
   };
@@ -869,14 +888,15 @@ function renderPreview() {
 function keepDraft() {
   if (!ed) return;
   const d = readEditor(), c = byId[ed.id], orig = editorFields(c, ed.v);
-  const doc = ed.doc, same = d.body.replace(/\s+$/, '') === doc.body.replace(/^\n+/, '').replace(/\s+$/, '') && d.f.titolo === doc.title && d.f.fonte === doc.fonte
+  const doc = ed.doc, same = d.body.replace(/\s+$/, '') === doc.body.replace(/^\n+/, '').replace(/\s+$/, '') && d.f.titolo === doc.title && d.f.quaderno === doc.nb && d.f.pagine === doc.pg
     && (!$('#ed-tag') || (listOf(d.f.tag).join() === arr(doc.meta.tag).join() && listOf(d.f.voci).join() === arr(doc.meta.voci).join() && d.f.collegate.join() === arr(doc.meta.collegate).join()));
   if (same) localStorage.removeItem(draftKey(ed.id, ed.v));
   else store.set(draftKey(ed.id, ed.v), { ...d, base: orig.draft?.base || doc.raw, at: Date.now() });
 }
 function buildFile(text, d, full) {
   let t = setFront(text, 'titolo', d.f.titolo);
-  t = setFront(t, 'fonte', d.f.fonte);
+  // «pagine» e poi «quaderno»: se mancano finiscono sotto il titolo, in quest'ordine; il vecchio campo «fonte» si toglie
+  t = setFront(t, 'pagine', d.f.pagine); t = setFront(t, 'quaderno', d.f.quaderno); t = setFront(t, 'fonte', '');
   if (full) { t = setFront(t, 'tag', listOf(d.f.tag)); t = setFront(t, 'voci', listOf(d.f.voci)); t = setFront(t, 'collegate', d.f.collegate); }
   if (/^aggiornata\s*:/m.test(t.split(/\n---/)[0]) || full) t = setFront(t, 'aggiornata', today());
   return setBody(t, d.body);

@@ -4,7 +4,7 @@
    COLOUR bianco, testo quasi nero, bordi grigi, un solo blu per i link; verde e rosso solo per le differenze
    TYPE caratteri di sistema per tutto, KaTeX per le formule
    LAYOUT computer: barra in alto, indice a sinistra, elenco o scheda a destra; telefono: tutto in colonna */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--bg2:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#e6edf3);--muted:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--line2:light-dark(#e8ecf0,#262c36);--link:light-dark(#0969da,#4493f8);--sel:light-dark(#ddf4ff,#11233a);--add:light-dark(#dafbe1,#133a22);--addink:light-dark(#116329,#7ee2a8);--del:light-dark(#ffebe9,#45161b);--delink:light-dark(#a40e26,#ff9492);--warn:light-dark(#fff8c5,#3b2e00);--red:light-dark(#cf222e,#f85149)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--bg2:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#e6edf3);--muted:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--line2:light-dark(#e8ecf0,#262c36);--link:light-dark(#0969da,#4493f8);--sel:light-dark(#ddf4ff,#11233a);--add:light-dark(#dafbe1,#133a22);--addink:light-dark(#116329,#7ee2a8);--del:light-dark(#ffebe9,#45161b);--delink:light-dark(#a40e26,#ff9492);--warn:light-dark(#fff8c5,#3b2e00);--red:light-dark(#cf222e,#f85149);--green:light-dark(#1a7f37,#3fb950)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -202,6 +202,11 @@ mark{background:var(--warn);color:inherit;border-radius:2px;padding:0 1px}
 /* ---------- modifica ---------- */
 .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
 .rhead h2{margin:0}
+.rtitle{min-width:0}
+/* sotto il titolo: pagine del quaderno in verde e nome del quaderno */
+.src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:6px 0 0;font-size:14px}
+.pg{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.src .nb{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
 .edit h2{font-size:20px;margin:0 0 14px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:860px}
 .form .field{margin:6px 0}

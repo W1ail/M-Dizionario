@@ -2,7 +2,8 @@
 id: valori-assoluti-annidati
 versione: letterale
 titolo: Ⓜ Risoluzione di Equazioni e Disequazioni con Valori Assoluti Annidati
-fonte: Quaderno p. 133-134
+quaderno: Matematica 5
+pagine: 133-134
 ---
 
 Il metodo universale prevede di aprire i moduli dall'interno verso l'esterno applicando la definizione di valore assoluto, facendo infine un insieme unione così il modulo interno svanisce.
