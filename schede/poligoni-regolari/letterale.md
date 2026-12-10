@@ -4,6 +4,7 @@ versione: letterale
 titolo: Poligoni Regolari Proprietà e Caratteristiche (Approfondimento sulle Diagonali)
 quaderno: Matematica 5
 pagine: 145-147
+inserita: 2026-12-10
 ---
 
 Un poligono regolare è contemporaneamente equilatero (tutti i lati uguali) ed equiangolo (tutti gli angoli interni uguali) ogni poligono regolare è inscrivibile in una circonferenza (raggio $R$) e circoscrivibile (di raggio $a$ → detto apotema

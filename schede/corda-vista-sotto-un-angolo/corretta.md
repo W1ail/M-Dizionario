@@ -9,6 +9,7 @@ cartella: Geometria / Circonferenza
 tag: [circonferenza, corda, angolo alla circonferenza, angolo al centro, arco maggiore, arco minore, diametro, angolo retto]
 voci: [Corda vista sotto un angolo, Angolo alla circonferenza, Angolo al centro e angolo alla circonferenza, Dove si trova il punto P (corda vista sotto un angolo)]
 collegate: [poligoni-regolari]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

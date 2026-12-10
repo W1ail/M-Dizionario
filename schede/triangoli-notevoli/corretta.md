@@ -9,6 +9,7 @@ cartella: Geometria / Triangoli
 tag: [triangoli notevoli, triangolo rettangolo, 30-60-90, 45-45-90, triangolo equilatero, triangolo isoscele, 120-30-30, ipotenusa, cateto, esagono regolare, diagonale, terne pitagoriche]
 voci: [Triangolo 30 60 90, Triangolo 45 45 90, Metà triangolo equilatero, Mezzo quadrato (triangolo 45 45 90), Triangolo isoscele 120 30 30, Diagonale dell'esagono regolare, Terne pitagoriche]
 collegate: [poligoni-regolari, ottagono-regolare-rettangolo, area-triangolo-tre-lati]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

@@ -8,6 +8,7 @@ voci: [Valori assoluti annidati, Moduli annidati, Modulo dentro un modulo, Equaz
 quaderno: Matematica 5
 pagine: 133-134
 collegate: []
+inserita: 2026-12-05
 aggiornata: 2026-12-05
 ---
 

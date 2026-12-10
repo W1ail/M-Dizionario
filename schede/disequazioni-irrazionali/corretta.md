@@ -8,6 +8,7 @@ voci: [Disequazioni con la radice, Radice minore di B (disequazioni irrazionali)
 quaderno: Matematica 5
 pagine: 131-132
 collegate: []
+inserita: 2026-12-05
 aggiornata: 2026-12-05
 ---
 

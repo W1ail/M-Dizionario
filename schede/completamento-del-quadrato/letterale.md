@@ -4,6 +4,7 @@ versione: letterale
 titolo: Ⓜ Tecnica del Completamento del Quadrato
 quaderno: Matematica 5
 pagine: 138-139
+inserita: 2026-12-10
 ---
 
 Il completamento del quadrato, serve a riscrivere un polinomio di secondo grado in modo che la variabile compaia una volta sola dentro una parentesi al quadrato.

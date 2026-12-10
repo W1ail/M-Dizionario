@@ -4,6 +4,7 @@ versione: letterale
 titolo: M - Riconoscere Parità e Disparità di una Funzione
 quaderno: Matematica 5
 pagine: 136-137
+inserita: 2026-12-10
 ---
 
 Quando c'è una funzione costruita unendo due funzioni $f$ e $g$ (su domini simmetrici) si può prevedere il risultato senza fare tutti i calcoli seguendo questa tabella:

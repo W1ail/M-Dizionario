@@ -9,6 +9,7 @@ cartella: Funzioni / Parità e disparità
 tag: [funzione pari, funzione dispari, parità, disparità, simmetria, somma di funzioni, prodotto di funzioni, quoziente di funzioni, composizione, funzione composta, funzione nulla, origine]
 voci: [Funzioni pari e dispari, Pari o dispari (funzioni), Tabella pari e dispari, Simmetrie di una funzione, Parità della funzione composta, Somma di una pari e una dispari]
 collegate: [funzione-composta-sale-e-scende]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

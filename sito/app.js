@@ -73,10 +73,12 @@ function indexName(t) {
 // Teoria o esercizio: «tipo: esercizio» nell'intestazione di corretta.md; senza il campo la scheda è di teoria.
 const isEx = m => /^eserciz/.test(norm(m.tipo || ''));
 const exPill = '<span class="expill">Esercizio</span>';
+// Titolo evidenziato in azzurro per gli esercizi (come un evidenziatore)
+const exHl = (c, html) => c.ex ? `<span class="exhl">${html}</span>` : html;
 const cards = Object.entries(topics).map(([id, v]) => {
   const main = v.corretta || v.letterale || Object.values(v)[0], m = main.meta;
   return { id, title: main.title, name: indexName(m.indice || main.title), versions: v, main, baseFolder: segs(m.cartella).join('/'), tags: arr(m.tag), voci: arr(m.voci),
-    nb: main.nb, pg: main.pg, fonte: main.fonte, links: arr(m.collegate), date: m.aggiornata || '', ex: isEx(m) };
+    nb: main.nb, pg: main.pg, fonte: main.fonte, links: arr(m.collegate), date: m.aggiornata || '', ins: m.inserita || v.letterale?.meta.inserita || '', ex: isEx(m) };
 }).sort((a, b) => byIt(a.title, b.title));
 const byId = Object.fromEntries(cards.map(c => [c.id, c]));
 
@@ -251,7 +253,7 @@ const grip = '<svg class="grip" width="10" height="16" viewBox="0 0 12 18" fill=
 const dots = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 const moveSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6m-2.5-2.5L16 13l-2.5 2.5"/></svg>';
 
-const entryBtn = e => { const h = qhit ? qhit.ids.has(e.id) : null, x = !e.alias && byId[e.id]?.ex; return `<button type="button" class="entry${x ? ' ex' : ''}${e.alias ? ' alias' : ''}${e.id === cur && !e.alias ? ' cur' : ''}${h === true ? ' hit' : h === false ? ' miss' : ''}" data-id="${esc(e.id)}">${h ? hl(e.label, qhit.toks) : esc(e.label)}${x ? '<span class="exs" title="Esercizio">Es.</span>' : ''}${e.alias ? `<span class="see">→ ${esc(byId[e.id].title)}</span>` : ''}</button>`; };
+const entryBtn = e => { const h = qhit ? qhit.ids.has(e.id) : null, x = !e.alias && byId[e.id]?.ex; return `<button type="button" class="entry${x ? ' ex' : ''}${e.alias ? ' alias' : ''}${e.id === cur && !e.alias ? ' cur' : ''}${h === true ? ' hit' : h === false ? ' miss' : ''}" data-id="${esc(e.id)}">${x ? `<span class="exhl">${h ? hl(e.label, qhit.toks) : esc(e.label)}</span>` : h ? hl(e.label, qhit.toks) : esc(e.label)}${x ? '<span class="exs" title="Esercizio">Es.</span>' : ''}${e.alias ? `<span class="see">→ ${esc(byId[e.id].title)}</span>` : ''}</button>`; };
 
 function renderAZ() {
   const groups = {};
@@ -396,7 +398,7 @@ function renderList() {
   const th = COLS.map(c => `<th${sort.col === c.id ? ` aria-sort="${sort.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${c.id}">${c.label}${sort.col === c.id ? (sort.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
   const body = rows.map(r => {
     const c = r.c, sn = qv && qdeep ? snippet(c, toks) : '';
-    return `<tr data-open="${esc(c.id)}"${c.ex ? ' class="ex"' : ''}><td class="t">${c.ex ? exPill : ''}<a href="#${esc(c.id)}">${qv ? hl(c.title, toks) : esc(c.title)}</a>${sn ? `<span class="snip">${sn}</span>` : ''}${qv && qdeep ? `<span class="where">trovato in: ${esc(r.where.join(', '))}</span>` : ''}</td>`
+    return `<tr data-open="${esc(c.id)}"${c.ex ? ' class="ex"' : ''}><td class="t">${c.ex ? exPill : ''}<a href="#${esc(c.id)}">${exHl(c, qv ? hl(c.title, toks) : esc(c.title))}</a>${sn ? `<span class="snip">${sn}</span>` : ''}${qv && qdeep ? `<span class="where">trovato in: ${esc(r.where.join(', '))}</span>` : ''}</td>`
       + `<td data-l="Cartella">${qv ? hl(pretty(S.place[c.id] || ''), toks) : esc(pretty(S.place[c.id] || ''))}</td><td class="nw" data-l="Fonte">${c.nb ? esc(c.nb) : ''}${c.nb && c.pg ? '<br>' : ''}${c.pg ? `<span class="pg">${esc(pagLabel(c.pg))}</span>` : ''}</td>`
       + `<td><div class="tags">${c.tags.map(t => `<button type="button" class="tag" data-tag="${esc(t)}">${qv && qdeep ? hl(t, toks) : esc(t)}</button>`).join('')}</div></td>`
       + `<td class="nw" data-l="Aggiornata">${esc(fmtShort(c.date))}</td></tr>`;
@@ -498,6 +500,7 @@ function show(id) {
     c.tags.length && ['Parole chiave', `<div class="tags">${c.tags.map(t => `<button type="button" class="tag" data-tag="${esc(t)}" title="Mostra tutte le schede con questa parola chiave">${esc(t)}</button>`).join('')}</div>`],
     c.voci.length && ['Altri nomi', esc(c.voci.join(' · '))],
     links.length && ['Schede collegate', `<ul class="list">${links.map(l => `<li><button type="button" class="lnk" data-id="${esc(l)}">${esc(byId[l].title)}</button></li>`).join('')}</ul>`],
+    c.ins && ['Inserita', esc(fmtDate(c.ins))],
     c.date && ['Aggiornata', esc(fmtDate(c.date))],
     gh.repo && ['Versioni salvate', `<a href="https://github.com/${esc(gh.repo)}/commits/${br}/${esc(c.main.file.replace(/[^/]+$/, ''))}" target="_blank" rel="noopener">Cronologia delle modifiche su GitHub</a>`],
   ].filter(Boolean);
@@ -510,7 +513,7 @@ function show(id) {
   }[v];
   sheet.innerHTML = `<div class="rec">
     <button type="button" class="back" data-back="1">← Elenco delle schede</button>
-    <div class="rhead"><div class="rtitle${c.ex ? ' ex' : ''}">${c.ex ? exPill : ''}<h2>${esc(c.title)}</h2>${srcHtml(c)}</div><button type="button" class="sbtn" data-edit="${esc(c.id)}">${penSvg}Modifica</button></div>
+    <div class="rhead"><div class="rtitle${c.ex ? ' ex' : ''}">${c.ex ? exPill : ''}<h2>${exHl(c, esc(c.title))}</h2>${srcHtml(c)}${c.ins ? `<p class="ins">Inserita il ${esc(fmtDate(c.ins))}</p>` : ''}</div><button type="button" class="sbtn" data-edit="${esc(c.id)}">${penSvg}Modifica</button></div>
     ${['corretta', 'letterale'].some(k => store.get(draftKey(c.id, k), null)) ? `<p class="notice">Hai una modifica non salvata di questa scheda. <button type="button" class="lnk" data-edit="${esc(c.id)}">Riprendila</button></p>` : ''}
     <div class="vbar"><b>Testo</b>${nVers > 1 ? `<div class="seg" role="group" aria-label="Versione del testo">${Object.keys(VERS).filter(k => has[k]).map(k => `<button type="button" data-ver="${k}" aria-pressed="${k === v}">${VERS[k]}</button>`).join('')}</div>` : `<span class="muted">${VERS[v]}</span>`}</div>
     <p class="legend">${legend}</p>
@@ -542,7 +545,7 @@ function showGuide() {
     <li><b>Barra di ricerca</b> in alto (o tasto <kbd>/</kbd>): scrivi una o più parole («equazioni basi»). Di solito cerca <b>nei titoli e nei nomi delle cartelle</b>; sopra i risultati puoi scegliere <b>Anche nel testo</b> per cercare anche nelle parole chiave, negli altri nomi e nel testo delle schede. L'elenco mostra solo le schede trovate, con le lettere cercate evidenziate; a sinistra sono evidenziati anche i titoli nell'indice A–Z e le cartelle nella linguetta Cartelle. <kbd>Invio</kbd> apre la prima, <kbd>Esc</kbd> cancella.</li>
     <li><b>Indice A–Z</b> a sinistra: un argomento per riga, in ordine alfabetico per nome (per esempio «Equazioni a basi diverse» sta sotto la E). Le lettere in alto portano alla lettera.</li>
     <li><b>Cartelle</b> a sinistra: clicca il nome di una cartella per vedere nell'elenco solo le sue schede; la freccia la apre e la chiude.</li>
-    <li>Sopra l'elenco scegli <b>Tutto</b>, <b>Teoria</b> o <b>Esercizi</b>. Gli esercizi si riconoscono ovunque: titolo viola ed etichetta <span class="expill">Esercizio</span> (nell'indice, <span class="exs">Es.</span>).</li>
+    <li>Sopra l'elenco scegli <b>Tutto</b>, <b>Teoria</b> o <b>Esercizi</b>. Gli esercizi si riconoscono ovunque: titolo evidenziato in azzurro ed etichetta <span class="expill">Esercizio</span> (nell'indice, <span class="exs">Es.</span>).</li>
     <li>Nell'elenco clicca il titolo di una colonna per ordinare (per titolo, cartella, quaderno e pagine, data). I filtri attivi compaiono sopra la tabella: la × li toglie.</li>
   </ul>
 
@@ -623,7 +626,7 @@ function projInstr() {
   return `Questo progetto è il mio «Vocabolario matematico»: schede ricavate dai miei appunti di matematica, una per argomento.
 
 Come sono fatti i file:
-- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, tipo («tipo: esercizio» per gli esercizi, senza il campo è teoria), quaderno e pagine da cui viene, cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
+- schede/<nome>/corretta.md è la versione da usare. In alto ci sono id, titolo, tipo («tipo: esercizio» per gli esercizi, senza il campo è teoria), quaderno e pagine da cui viene, data in cui è stata inserita («inserita: AAAA-MM-GG»), cartella e parole chiave. Le correzioni sono segnate così: {++testo++} aggiunto, {--testo--} tolto, {~~prima~>dopo~~} sostituito, {>>nota<<} nota di trascrizione. Leggi sempre il testo già corretto.
 - schede/<nome>/letterale.md è la trascrizione parola per parola del quaderno: usala solo se te la chiedo.
 - cartelle.md è l'albero delle cartelle; ogni scheda dice la sua cartella nel campo «cartella».
 
@@ -1098,7 +1101,7 @@ function renderMap() {
   const path = ([x1, y1, x2, y2]) => { const m = (y1 + y2) / 2; return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}"/>`; };
   const node = n => {
     const st = `left:${n.cx - n.w / 2}px;top:${n.y}px;width:${n.w}px;height:${H}px`;
-    if (n.t === 'leaf') return `<div class="mn leaf${n.c.ex ? ' ex' : ''}" draggable="true" data-card="${esc(n.c.id)}" style="${st}"><button type="button" class="mlink" data-id="${esc(n.c.id)}" title="${esc(n.c.title)}">${docSvg}<span>${esc(n.c.title)}</span></button></div>`;
+    if (n.t === 'leaf') return `<div class="mn leaf${n.c.ex ? ' ex' : ''}" draggable="true" data-card="${esc(n.c.id)}" style="${st}"><button type="button" class="mlink" data-id="${esc(n.c.id)}" title="${esc(n.c.title)}">${docSvg}<span>${exHl(n.c, esc(n.c.title))}</span></button></div>`;
     if (n.t === 'root') return `<div class="mn root" style="${st}"><span class="mname">Vocabolario</span><span class="ct">${n.n}</span><button type="button" class="more" data-act="new" data-key="" title="Nuova cartella al primo livello" aria-label="Nuova cartella al primo livello">+</button></div>`;
     const L = locate(S.root, n.key);
     return `<div class="mn folder${mapSel === n.key ? ' sel' : ''}" draggable="true" data-key="${esc(n.key)}" style="${st}">`

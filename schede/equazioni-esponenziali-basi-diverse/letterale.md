@@ -4,6 +4,7 @@ versione: letterale
 titolo: Memorandum - Eq a basi diverse.
 quaderno: Matematica 5
 pagine: 128-129
+inserita: 2026-12-05
 ---
 
 L'idea è ridurre l'eq a un membro strettamente monotono e un altro è una costante. (o con monotonia opposta

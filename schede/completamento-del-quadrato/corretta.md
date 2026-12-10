@@ -9,6 +9,7 @@ cartella: Polinomi
 tag: [completamento del quadrato, quadrato di binomio, polinomio di secondo grado, parabola, vertice, raccoglimento, minimo, immagine]
 voci: [Completare il quadrato, Vertice della parabola (completamento del quadrato), Forma canonica della parabola, Quadrato di binomio (completamento)]
 collegate: [immagine-di-una-funzione]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

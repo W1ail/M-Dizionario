@@ -4,6 +4,7 @@ versione: letterale
 titolo: Rette Parallele Tagliate da una Trasversale
 quaderno: Matematica 5
 pagine: 140-141
+inserita: 2026-12-10
 ---
 
 Quando due rette parallele $r \parallel s$ vengono tagliate da una retta trasversale $t$, si formano 8 angoli che obbediscono a regole di uguaglianza e similarità:

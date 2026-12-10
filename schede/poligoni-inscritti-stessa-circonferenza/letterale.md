@@ -4,6 +4,7 @@ versione: letterale
 titolo: Due Poligoni Diversi Inscritti nella Stessa Circonferenza (E)
 quaderno: Matematica 5
 pagine: 148
+inserita: 2026-12-10
 ---
 
 Qui la cosa in comune è il raggio, ossia il lato dei triangoli isosceli, dunque è chiaro che bisogna calcolare l'angolo, poi l'area come visto e poi confrontare le aree (quindi si parte dai triangoli per calcolare le aree)

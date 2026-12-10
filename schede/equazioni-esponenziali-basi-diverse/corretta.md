@@ -8,6 +8,7 @@ voci: [Equazioni esponenziali a basi diverse, Basi diverse (equazioni esponenzia
 quaderno: Matematica 5
 pagine: 128-129
 collegate: [funzione-composta-sale-e-scende]
+inserita: 2026-12-05
 aggiornata: 2026-12-05
 ---
 

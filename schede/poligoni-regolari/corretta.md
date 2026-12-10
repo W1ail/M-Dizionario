@@ -9,6 +9,7 @@ cartella: Geometria / Poligoni regolari
 tag: [poligoni regolari, angolo al centro, angolo esterno, angolo interno, diagonali, numero di diagonali, apotema, raggio, area, semiperimetro, combinatoria, formule inverse]
 voci: [Numero di diagonali di un poligono, Formula delle diagonali n(n-3)/2, Angolo interno di un poligono regolare, Angolo esterno di un poligono regolare, Angolo al centro di un poligono regolare, Apotema, Area di un poligono regolare, Numero di lati dall'angolo]
 collegate: [triangoli-notevoli, poligoni-inscritti-stessa-circonferenza, ottagono-regolare-rettangolo, corda-vista-sotto-un-angolo]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

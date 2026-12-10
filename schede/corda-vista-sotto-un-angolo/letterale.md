@@ -4,6 +4,7 @@ versione: letterale
 titolo: "La Corda AB è vista sotto un Angolo α da P"
 quaderno: Matematica 5
 pagine: 140
+inserita: 2026-12-10
 ---
 
 Significa che $P$ è il vertice dell'angolo alla circonferenza $\widehat{APB} = \alpha$ i cui lati passano per $A$ e $B$.

@@ -4,6 +4,7 @@ versione: letterale
 titolo: Come si Calcola l'Immagine di una Funzione
 quaderno: Matematica 5
 pagine: 137-138
+inserita: 2026-12-10
 ---
 
 Ricordando che l'immagine di una funzione è l'insieme dei valori effettivamente raggiunti dall'asse $y$, per calcolare l'immagine di una funzione si usano 3 strategie, a seconda di come è scritta la formula:

@@ -4,6 +4,7 @@ versione: letterale
 titolo: Dato un Ottagono Regolare di Lato L, il Rettangolo che ha due lati coincidenti con due lati paralleli dell'ottagono ha Area? (E)
 quaderno: Matematica 5
 pagine: 148-149
+inserita: 2026-12-10
 ---
 
 Qui bisogna ragionare per sezioni, dividendo il poligono in figure notevoli e calcolando l'area pezzo per pezzo, il metodo si chiama <ins>metodo dei bordi</ins>, così si seziona un poligono regolare in sotto poligoni/triangoli notevoli di cui possiamo sfruttare le proprietà [illeggibile] 145 M(5) e 143 M(5), infatti sfruttando le proprietà dei triangoli che si formano, si riuscirà a lavorare e ricavare altezze e basi dei rettangoli senza alcun tipo di problema.
