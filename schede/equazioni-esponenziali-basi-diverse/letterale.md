@@ -2,7 +2,7 @@
 id: equazioni-esponenziali-basi-diverse
 versione: letterale
 titolo: Memorandum - Eq a basi diverse.
-fonte: Quaderno p. 128-129
+pagine: 128-129
 ---
 
 L'idea è ridurre l'eq a un membro strettamente monotono e un altro è una costante. (o con monotonia opposta

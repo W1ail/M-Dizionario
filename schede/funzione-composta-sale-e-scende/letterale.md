@@ -2,7 +2,7 @@
 id: funzione-composta-sale-e-scende
 versione: letterale
 titolo: Caratteristiche - Funzione Composta Sale e Scende
-fonte: Quaderno p. 129
+pagine: 129
 ---
 
 Quando ci sono funzioni composte l'atteggiamento finale si ottiene moltiplicando i loro (?) segni

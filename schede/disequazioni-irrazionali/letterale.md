@@ -2,7 +2,7 @@
 id: disequazioni-irrazionali
 versione: letterale
 titolo: Disequazioni Irrazionali
-fonte: Quaderno p. 131-132
+pagine: 131-132
 ---
 
 Per impostare il sistema basta solo un po' di buon senso:

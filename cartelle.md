@@ -10,3 +10,7 @@ qui ci sono solo l'ordine e le cartelle ancora vuote. Si modifica dal sito (Cart
   - Irrazionali
 - Funzioni
   - Monotonia
+  - Parità e disparità
+  - Immagine
+- Polinomi
+- Trigonometria
