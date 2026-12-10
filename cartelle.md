@@ -14,3 +14,8 @@ qui ci sono solo l'ordine e le cartelle ancora vuote. Si modifica dal sito (Cart
   - Immagine
 - Polinomi
 - Trigonometria
+- Geometria
+  - Rette e angoli
+  - Triangoli
+  - Circonferenza
+  - Poligoni regolari

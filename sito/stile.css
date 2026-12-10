@@ -203,6 +203,7 @@ mark{background:var(--warn);color:inherit;border-radius:2px;padding:0 1px}
 .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
 .rhead h2{margin:0}
 .rtitle{min-width:0}
+.rhead>.sbtn{flex:none}
 /* sotto il titolo: pagine del quaderno in verde e nome del quaderno */
 .src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:6px 0 0;font-size:14px}
 .pg{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
