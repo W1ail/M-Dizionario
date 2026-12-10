@@ -5,6 +5,7 @@ titolo: Disequazioni irrazionali
 cartella: Equazioni e Disequazioni / Irrazionali
 tag: [disequazioni irrazionali, radice quadrata, sistema, segno del secondo membro, elevare al quadrato, maggiore-uguale, minore-uguale]
 voci: [Disequazioni con la radice, Radice minore di B (disequazioni irrazionali), Radice maggiore di B (disequazioni irrazionali), Sistemi delle disequazioni irrazionali]
+quaderno: Matematica 5
 pagine: 131-132
 collegate: []
 aggiornata: 2026-12-05

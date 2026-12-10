@@ -2,6 +2,7 @@
 id: equazioni-esponenziali-basi-diverse
 versione: letterale
 titolo: Memorandum - Eq a basi diverse.
+quaderno: Matematica 5
 pagine: 128-129
 ---
 

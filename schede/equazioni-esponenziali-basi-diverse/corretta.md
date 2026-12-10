@@ -5,6 +5,7 @@ titolo: Memorandum - Equazioni a basi diverse
 cartella: Equazioni e Disequazioni / Esponenziali
 tag: [esponenziali, basi diverse, monotonia, unicità della soluzione, memorandum]
 voci: [Equazioni esponenziali a basi diverse, Basi diverse (equazioni esponenziali)]
+quaderno: Matematica 5
 pagine: 128-129
 collegate: [funzione-composta-sale-e-scende]
 aggiornata: 2026-12-05

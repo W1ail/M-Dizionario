@@ -2,6 +2,7 @@
 id: disequazioni-irrazionali
 versione: letterale
 titolo: Disequazioni Irrazionali
+quaderno: Matematica 5
 pagine: 131-132
 ---
 

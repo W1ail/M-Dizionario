@@ -2,6 +2,7 @@
 id: valori-assoluti-annidati
 versione: letterale
 titolo: Ⓜ Risoluzione di Equazioni e Disequazioni con Valori Assoluti Annidati
+quaderno: Matematica 5
 pagine: 133-134
 ---
 

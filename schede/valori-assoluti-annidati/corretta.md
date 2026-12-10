@@ -5,6 +5,7 @@ titolo: Risoluzione di equazioni e disequazioni con valori assoluti annidati
 cartella: Equazioni e Disequazioni / Valori assoluti
 tag: [valore assoluto, modulo, valori assoluti annidati, equazioni, disequazioni, doppia disuguaglianza, sistema, unione]
 voci: [Valori assoluti annidati, Moduli annidati, Modulo dentro un modulo, Equazioni con valori assoluti annidati, Disequazioni con valori assoluti annidati]
+quaderno: Matematica 5
 pagine: 133-134
 collegate: []
 aggiornata: 2026-12-05
