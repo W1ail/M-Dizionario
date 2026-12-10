@@ -33,6 +33,7 @@ cartella: Analisi / Funzioni / Monotonia
 tag: [parola, altra parola]
 voci: [Altri nomi con cui trovarla con la ricerca]
 collegate: [id-di-un-altro-argomento]
+inserita: 2026-12-05
 aggiornata: 2026-12-05
 ---
 ```
@@ -41,7 +42,9 @@ Nell'indice A–Z ogni argomento compare una volta sola, col titolo senza l'etic
 
 `quaderno` è il nome del quaderno da cui viene l'argomento, `pagine` le sue pagine (una sola, `139`, oppure da-a, `136-137`). Nel sito le pagine compaiono in verde sotto il titolo, accanto al nome del quaderno. Le schede più vecchie potevano avere `fonte: Quaderno p. 129`: il sito ne legge ancora le pagine.
 
-`tipo: esercizio` segna le schede che commentano un esercizio: nel sito hanno il titolo viola e l'etichetta «Esercizio», e sopra l'elenco si sceglie Tutto, Teoria o Esercizi. Senza il campo la scheda è di teoria.
+`tipo: esercizio` segna le schede che commentano un esercizio: nel sito hanno il titolo evidenziato in azzurro e l'etichetta «Esercizio», e sopra l'elenco si sceglie Tutto, Teoria o Esercizi. Senza il campo la scheda è di teoria.
+
+`inserita` è il giorno in cui la scheda è entrata nel vocabolario: nel sito compare in piccolo sotto il titolo («Inserita il 10 dicembre 2026»). `aggiornata` invece cambia a ogni modifica.
 
 `letterale.md` basta che abbia `id`, `versione: letterale`, `titolo` (il titolo rosso così com'è), `quaderno` e `pagine`.
 

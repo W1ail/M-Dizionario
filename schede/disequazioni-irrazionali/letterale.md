@@ -4,6 +4,7 @@ versione: letterale
 titolo: Disequazioni Irrazionali
 quaderno: Matematica 5
 pagine: 131-132
+inserita: 2026-12-05
 ---
 
 Per impostare il sistema basta solo un po' di buon senso:

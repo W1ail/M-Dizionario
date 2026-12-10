@@ -4,6 +4,7 @@ versione: letterale
 titolo: Esercizio: Tre Lati di un Triangolo e Chiede l'Area
 quaderno: Matematica 5
 pagine: 139
+inserita: 2026-12-10
 ---
 
 Quando un esercizio da 3 lati del triangolo e ne chiede l'area si passa prima dal teorema di Carnot (o coseno)

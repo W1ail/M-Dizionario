@@ -4,6 +4,7 @@ versione: letterale
 titolo: Proporzioni Fisse dei 4 Triangoli Notevoli
 quaderno: Matematica 5
 pagine: 143-144
+inserita: 2026-12-10
 ---
 
 Quasi tutti i problemi coi triangoli notevoli possono essere risolti sfruttando le proporzioni fisse di quattro triangoli notevoli.

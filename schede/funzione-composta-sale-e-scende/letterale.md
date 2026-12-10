@@ -4,6 +4,7 @@ versione: letterale
 titolo: Caratteristiche - Funzione Composta Sale e Scende
 quaderno: Matematica 5
 pagine: 129
+inserita: 2026-12-05
 ---
 
 Quando ci sono funzioni composte l'atteggiamento finale si ottiene moltiplicando i loro (?) segni

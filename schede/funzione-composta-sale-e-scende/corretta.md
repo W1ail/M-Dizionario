@@ -8,6 +8,7 @@ voci: [Monotonia delle funzioni composte, Funzione composta (crescente o decresc
 quaderno: Matematica 5
 pagine: 129
 collegate: [equazioni-esponenziali-basi-diverse]
+inserita: 2026-12-05
 aggiornata: 2026-12-05
 ---
 

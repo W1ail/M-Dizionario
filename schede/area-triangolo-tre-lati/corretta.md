@@ -10,6 +10,7 @@ cartella: Trigonometria
 tag: [triangolo, area, tre lati, teorema di Carnot, teorema del coseno, seno, coseno, esercizio]
 voci: [Area di un triangolo con i tre lati, Teorema di Carnot, Teorema del coseno, Area del triangolo con il seno, Tre lati di un triangolo (area)]
 collegate: []
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

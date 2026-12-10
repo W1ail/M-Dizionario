@@ -9,6 +9,7 @@ cartella: Funzioni / Immagine
 tag: [immagine, insieme immagine, funzione inversa, metodo algebrico, funzione composta, monotonia, vertice, limiti, massimo, minimo, seno]
 voci: [Immagine di una funzione, Insieme immagine, Calcolare l'immagine, Metodo algebrico (immagine), Costruzione a catena (immagine), Immagine e funzione inversa]
 collegate: [completamento-del-quadrato, funzione-composta-sale-e-scende]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

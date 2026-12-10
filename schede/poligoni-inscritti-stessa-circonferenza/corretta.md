@@ -10,6 +10,7 @@ cartella: Geometria / Poligoni regolari
 tag: [esercizio, poligoni regolari, poligoni inscritti, circonferenza, raggio, angolo al centro, area, confronto di aree]
 voci: [Due poligoni nella stessa circonferenza, Confrontare le aree di due poligoni inscritti, Poligoni inscritti nello stesso cerchio]
 collegate: [poligoni-regolari, ottagono-regolare-rettangolo]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

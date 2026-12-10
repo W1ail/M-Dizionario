@@ -4,7 +4,7 @@
    COLOUR bianco, testo quasi nero, bordi grigi, un solo blu per i link; verde e rosso solo per le differenze
    TYPE caratteri di sistema per tutto, KaTeX per le formule
    LAYOUT computer: barra in alto, indice a sinistra, elenco o scheda a destra; telefono: tutto in colonna */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--bg2:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#e6edf3);--muted:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--line2:light-dark(#e8ecf0,#262c36);--link:light-dark(#0969da,#4493f8);--sel:light-dark(#ddf4ff,#11233a);--add:light-dark(#dafbe1,#133a22);--addink:light-dark(#116329,#7ee2a8);--del:light-dark(#ffebe9,#45161b);--delink:light-dark(#a40e26,#ff9492);--warn:light-dark(#fff8c5,#3b2e00);--red:light-dark(#cf222e,#f85149);--green:light-dark(#1a7f37,#3fb950);--ex:light-dark(#8250df,#b392f0);--exbg:light-dark(#fbefff,#2b1e44)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--bg2:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#e6edf3);--muted:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--line2:light-dark(#e8ecf0,#262c36);--link:light-dark(#0969da,#4493f8);--sel:light-dark(#ddf4ff,#11233a);--add:light-dark(#dafbe1,#133a22);--addink:light-dark(#116329,#7ee2a8);--del:light-dark(#ffebe9,#45161b);--delink:light-dark(#a40e26,#ff9492);--warn:light-dark(#fff8c5,#3b2e00);--red:light-dark(#cf222e,#f85149);--green:light-dark(#1a7f37,#3fb950);--ex:light-dark(#0550ae,#79c0ff);--exbg:light-dark(#ddf4ff,#0c2d4b);--exhl:light-dark(#b6e3ff,#0f4a78)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -111,8 +111,11 @@ h1 a:hover{text-decoration:none}
 .pending .msg.err{color:var(--red)}
 
 /* ---------- area principale ---------- */
-.card{overflow:auto;background:var(--bg)}
-.sheet{max-width:1100px;padding:18px 24px 64px}
+/* position:relative tiene dentro la scheda anche i pezzi nascosti delle formule (KaTeX):
+   senza, la pagina intera scorreva e in basso restava una fascia bianca */
+.card{position:relative;overflow:auto;background:var(--bg)}
+.pane,.preview,.scroll,.katex-display{position:relative}
+.sheet{padding:18px 24px 64px}
 .muted{color:var(--muted)}
 .listhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px}
 .listhead h2{font-size:20px;font-weight:600;margin:0}
@@ -146,7 +149,7 @@ mark{background:var(--warn);color:inherit;border-radius:2px;padding:0 1px}
 /* ---------- scheda ---------- */
 .back{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--link);font-size:13px;cursor:pointer}
 .back:hover{text-decoration:underline}
-.rec{max-width:860px}
+.rec{max-width:none}
 .rec h2{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 14px}
 .dati{margin:32px 0 0;border-top:1px solid var(--line);padding-top:4px}
 .dati summary{display:flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;list-style:none}
@@ -208,14 +211,14 @@ mark{background:var(--warn);color:inherit;border-radius:2px;padding:0 1px}
 .src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:6px 0 0;font-size:14px}
 .pg{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
 .src .nb{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
-/* esercizi: titolo viola ed etichetta «Esercizio» (la teoria resta com'è) */
+/* esercizi: titolo evidenziato in azzurro ed etichetta «Esercizio» (la teoria resta com'è) */
+.exhl{background:var(--exhl);color:var(--ink);padding:0 .22em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* giorno in cui la scheda è entrata nel vocabolario, in piccolo sotto pagine e quaderno */
+.ins{margin:3px 0 0;font-size:12px;color:var(--muted)}
 .expill{display:inline-block;margin:0 0 6px;padding:1px 8px;border:1px solid var(--ex);border-radius:999px;background:var(--exbg);color:var(--ex);font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.5;vertical-align:middle}
-.rtitle.ex h2{color:var(--ex)}
-.tbl tr.ex td.t a{color:var(--ex)}
 .tbl td.t .expill{display:table;margin:0 0 4px;font-size:10.5px}
-.entry.ex{color:var(--ex)}
 .exs{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--ex);border-radius:999px;color:var(--ex);font-size:10.5px;font-weight:700;line-height:1.4;vertical-align:1px}
-.mn.leaf.ex .mlink,.mn.leaf.ex .mlink svg{color:var(--ex)}
+.mn.leaf.ex .mlink svg{color:var(--ex)}
 .mn.leaf.ex{border-color:var(--ex)}
 .seg .n{font-weight:400;opacity:.65;margin-left:2px}
 .edit h2{font-size:20px;margin:0 0 14px}

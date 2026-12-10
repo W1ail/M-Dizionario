@@ -8,6 +8,7 @@ cartella: Geometria / Rette e angoli
 tag: [rette parallele, trasversale, angoli alterni, angoli corrispondenti, angoli coniugati, interni, esterni, congruenti, supplementari, teorema di Talete, fascio di rette parallele]
 voci: [Angoli alterni interni, Angoli alterni esterni, Angoli corrispondenti, Angoli coniugati interni, Angoli coniugati esterni, Teorema di Talete, Parallele tagliate da una trasversale]
 collegate: [triangoli-notevoli]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 

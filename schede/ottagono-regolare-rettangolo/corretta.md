@@ -10,6 +10,7 @@ cartella: Geometria / Poligoni regolari
 tag: [esercizio, ottagono regolare, rettangolo, area, metodo dei bordi, scomporre la figura, triangoli notevoli, 45-45-90, poligoni regolari]
 voci: [Metodo dei bordi, Ottagono regolare e rettangolo, Area con il metodo dei bordi, Scomporre un poligono regolare in figure notevoli]
 collegate: [triangoli-notevoli, poligoni-regolari, poligoni-inscritti-stessa-circonferenza]
+inserita: 2026-12-10
 aggiornata: 2026-12-10
 ---
 
