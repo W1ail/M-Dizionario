@@ -1,8 +1,7 @@
 ---
 id: caso-a-sin-b-cos
 versione: corretta
-titolo: B) Caso a sin(x) + b cos(x) = k
-indice: Equazioni lineari in seno e coseno (a sin(x) + b cos(x) = k)
+titolo: Equazioni lineari in seno e coseno: a sin(x) + b cos(x) = k
 quaderno: Matematica 4
 pagine: 27-28
 cartella: Equazioni e Disequazioni / Goniometriche

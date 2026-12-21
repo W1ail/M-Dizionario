@@ -1,8 +1,7 @@
 ---
 id: metodo-risoluzione-equazione-goniometrica
 versione: corretta
-titolo: Memorandum - Metodo di risoluzione di un'equazione goniometrica
-indice: Equazioni goniometriche (metodo di risoluzione)
+titolo: Equazioni goniometriche: le pagine sul metodo di risoluzione
 quaderno: Matematica 4
 pagine: 45
 cartella: Equazioni e Disequazioni / Goniometriche
@@ -17,4 +16,4 @@ aggiornata: 2026-12-21
 
 *Da mettere insieme*
 
-{++Le pagine indicate sono nel vocabolario in tre schede, nella stessa cartella: «Tipi di equazioni goniometriche e metodi di risoluzione» (pagg. 24-25, 27), «Caso $a\sin(x) + b\cos(x) = k$» (pagg. 27-28) ed «Extra: caso $a\sin(x) + b\cos(x) = k$» (pag. 29).++}{>>le tre schede sono tra le «collegate» qui sotto<<}
+{++Le pagine indicate sono nel vocabolario in tre schede, nella stessa cartella: «Equazioni goniometriche: tipi e metodi di risoluzione» (pagg. 24-25, 27), «Equazioni lineari in seno e coseno: a sin(x) + b cos(x) = k» (pagg. 27-28) ed «Equazioni lineari in seno e coseno: quante soluzioni ha» (pag. 29).++}{>>le tre schede sono tra le «collegate» qui sotto<<}

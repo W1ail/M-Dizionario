@@ -1,8 +1,7 @@
 ---
 id: calcolo-della-frazione
 versione: corretta
-titolo: Approfondimento - Il calcolo della frazione, cosa rappresenta e come muoversi passo passo per ogni richiesta
-indice: Calcolo della frazione (frazione di una frazione)
+titolo: Frazione di una quantità: quanto rimane e quanto se ne va
 quaderno: Matematica 4
 pagine: 30-31
 cartella: Equazioni e Disequazioni / Problemi

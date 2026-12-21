@@ -1,8 +1,7 @@
 ---
 id: variazione-assoluta-e-relativa
 versione: corretta
-titolo: Memorandum - Problemi con valore finale, valore iniziale, variazione assoluta e variazione relativa
-indice: Variazione assoluta e variazione relativa
+titolo: Variazione assoluta e relativa: problemi con valore iniziale e finale
 quaderno: Matematica 4
 pagine: 58-59
 cartella: Equazioni e Disequazioni / Problemi

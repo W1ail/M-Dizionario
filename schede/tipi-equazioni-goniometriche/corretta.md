@@ -1,8 +1,7 @@
 ---
 id: tipi-equazioni-goniometriche
 versione: corretta
-titolo: Approfondimento - Tipi di equazioni goniometriche e metodi di risoluzione
-indice: Equazioni goniometriche (tipi e metodi di risoluzione)
+titolo: Equazioni goniometriche: tipi e metodi di risoluzione
 quaderno: Matematica 4
 pagine: 24-25, 27
 cartella: Equazioni e Disequazioni / Goniometriche
@@ -13,7 +12,7 @@ inserita: 2026-12-21
 aggiornata: 2026-12-21
 ---
 
-V45{>>«V45» = vedi pag. 45, il memorandum che rimanda a queste pagine<<}
+V45{>>«V45» = vedi pag. 45, dove c'è la scheda che rimanda a queste pagine<<}
 
 ↳ Se troviamo funzioni uguali con argomenti diversi{++ (la stessa funzione da tutte e due le parti):++}
 
@@ -61,6 +60,6 @@ $\phantom{\sin(T) = c \qquad} T_2 = (\pi - a) + 2k\pi$ {++con $a = \arcsin(c)$++
 
 In tutti gli altri casi devo raccogliere e spezzare{++ l'equazione++} tramite raccoglimenti e formule in pezzi elementari.
 
-*(c'è poi $a\sin(x) + b\cos(x) = c$ →* {~~PAG. 29~>pag. 29)~~}{>>vedi le schede «Caso a sin(x) + b cos(x) = k» (pagg. 27-28) ed «Extra: caso a sin(x) + b cos(x) = k» (pag. 29)<<}
+*(c'è poi $a\sin(x) + b\cos(x) = c$ →* {~~PAG. 29~>pag. 29)~~}{>>vedi le schede «Equazioni lineari in seno e coseno: a sin(x) + b cos(x) = k» (pagg. 27-28) e «… quante soluzioni ha» (pag. 29)<<}
 
 *Da riordinare totalmente pure con esercizi, non ci siamo per niente con la spiegazione.*{>>nota a matita in cima a pag. 27<<}

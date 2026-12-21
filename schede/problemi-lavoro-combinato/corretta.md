@@ -1,8 +1,7 @@
 ---
 id: problemi-lavoro-combinato
 versione: corretta
-titolo: Memorandum - Problemi di lavoratori, stampanti, rubinetti (lavoro combinato)
-indice: Lavoro combinato (problemi di lavoratori, stampanti, rubinetti)
+titolo: Lavoro combinato: problemi di lavoratori, stampanti e rubinetti
 quaderno: Matematica 4
 pagine: 45-46
 cartella: Equazioni e Disequazioni / Problemi

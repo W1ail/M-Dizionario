@@ -1,8 +1,7 @@
 ---
 id: media-ponderata
 versione: corretta
-titolo: Memorandum - Media ponderata (miscugli, voti ecc.)
-indice: Media ponderata (miscugli, voti ecc.)
+titolo: Media ponderata: miscugli, soluzioni e voti
 quaderno: Matematica 4
 pagine: 46-49
 cartella: Equazioni e Disequazioni / Problemi

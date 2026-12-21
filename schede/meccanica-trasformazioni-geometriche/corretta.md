@@ -1,8 +1,7 @@
 ---
 id: meccanica-trasformazioni-geometriche
 versione: corretta
-titolo: Meccanica delle trasformazioni geometriche
-indice: Trasformazioni geometriche (meccanica)
+titolo: Trasformazioni geometriche: come traslare e riscalare un grafico
 quaderno: Matematica 4
 pagine: 74-76
 cartella: Funzioni / Trasformazioni geometriche

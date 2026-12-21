@@ -1,8 +1,7 @@
 ---
 id: condizioni-inscrivibilita-circoscrivibilita
 versione: corretta
-titolo: Memorandum - Condizioni di inscrivibilità e circoscrivibilità
-indice: Inscrivibilità e circoscrivibilità (condizioni)
+titolo: Quadrilateri inscrivibili e circoscrivibili: le condizioni
 quaderno: Matematica 4
 pagine: 45
 cartella: Geometria / Circonferenza

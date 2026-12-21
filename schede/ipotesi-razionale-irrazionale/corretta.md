@@ -1,8 +1,7 @@
 ---
 id: ipotesi-razionale-irrazionale
 versione: corretta
-titolo: Memorandum - L'ipotesi di un razionale-irrazionale
-indice: Razionale o irrazionale (l'ipotesi per assurdo)
+titolo: Razionale o irrazionale? Dimostrare per assurdo
 quaderno: Matematica 4
 pagine: 53-56
 cartella: Numeri / Razionali e irrazionali

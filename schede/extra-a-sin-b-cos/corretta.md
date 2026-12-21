@@ -1,8 +1,7 @@
 ---
 id: extra-a-sin-b-cos
 versione: corretta
-titolo: Extra (pag. 24) - Caso a sin(x) + b cos(x) = k
-indice: Equazioni lineari in seno e coseno: quante soluzioni (extra)
+titolo: Equazioni lineari in seno e coseno: quante soluzioni ha
 quaderno: Matematica 4
 pagine: 29
 cartella: Equazioni e Disequazioni / Goniometriche
