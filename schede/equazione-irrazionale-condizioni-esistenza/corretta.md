@@ -12,7 +12,7 @@ inserita: 2026-12-21
 aggiornata: 2026-12-21
 ---
 
-☆ In {~~un equazione~>un'equazione~~} del tipo $\sqrt{A} = B$, il sistema formale è
+In {~~un equazione~>un'equazione~~} del tipo $\sqrt{A} = B$, il sistema formale è
 
 $$\begin{cases} A \geq 0 \\ B \geq 0 \\ A = B^2 \end{cases}$$
 
@@ -24,7 +24,7 @@ $$\begin{cases} (a+2)^2 \geq 0 \\ a+2 \geq 0 \\ (a+2)^2 = (a+2)^2 \end{cases}$$
 
 {++La prima e la terza sono sempre vere, quindi resta $a+2 \geq 0$, cioè $a \geq -2$.++}
 
-Ⓒ Sempre nel caso $\sqrt{(a+2)^2} = a+2${++, poiché $\sqrt{x^2} = |x|$,++} {~~diventava~>diventa~~} $|a+2| = a+2$, che significa:
+O, sempre nel caso $\sqrt{(a+2)^2} = a+2${++, poiché $\sqrt{x^2} = |x|$,++} {~~diventava~>diventa~~} $|a+2| = a+2$, che significa:
 
 $|x| = x$ se e solo se $x \geq 0$, quindi
 
