@@ -1,8 +1,7 @@
 ---
 id: poligoni-regolari
 versione: corretta
-titolo: Poligoni regolari, proprietà e caratteristiche (approfondimento sulle diagonali)
-indice: Poligoni regolari
+titolo: Poligoni regolari: angoli, diagonali e proprietà
 quaderno: Matematica 5
 pagine: 145-147
 cartella: Geometria / Poligoni regolari
@@ -10,7 +9,7 @@ tag: [poligoni regolari, angolo al centro, angolo esterno, angolo interno, diago
 voci: [Numero di diagonali di un poligono, Formula delle diagonali n(n-3)/2, Angolo interno di un poligono regolare, Angolo esterno di un poligono regolare, Angolo al centro di un poligono regolare, Apotema, Area di un poligono regolare, Numero di lati dall'angolo]
 collegate: [triangoli-notevoli, poligoni-inscritti-stessa-circonferenza, ottagono-regolare-rettangolo, corda-vista-sotto-un-angolo]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Un poligono regolare è contemporaneamente equilatero (tutti i lati uguali) ed equiangolo (tutti gli angoli interni uguali). Ogni poligono regolare è inscrivibile in una circonferenza (raggio $R$) e circoscrivibile {++a una circonferenza++} (di raggio $a$, detto apotema{++)++}.

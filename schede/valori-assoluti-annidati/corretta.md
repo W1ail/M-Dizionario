@@ -1,7 +1,7 @@
 ---
 id: valori-assoluti-annidati
 versione: corretta
-titolo: Risoluzione di equazioni e disequazioni con valori assoluti annidati
+titolo: Valori assoluti annidati: equazioni e disequazioni
 cartella: Equazioni e Disequazioni / Valori assoluti
 tag: [valore assoluto, modulo, valori assoluti annidati, equazioni, disequazioni, doppia disuguaglianza, sistema, unione]
 voci: [Valori assoluti annidati, Moduli annidati, Modulo dentro un modulo, Equazioni con valori assoluti annidati, Disequazioni con valori assoluti annidati]
@@ -9,7 +9,7 @@ quaderno: Matematica 5
 pagine: 133-134
 collegate: []
 inserita: 2026-12-05
-aggiornata: 2026-12-05
+aggiornata: 2026-12-21
 ---
 
 Il metodo universale prevede di aprire i moduli dall'interno verso l'esterno applicando la definizione di valore assoluto{~~, facendo infine un insieme unione così il modulo interno svanisce.~>: così il modulo interno svanisce, e alla fine si fa l'unione delle soluzioni.~~}

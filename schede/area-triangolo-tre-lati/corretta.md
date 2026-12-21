@@ -1,8 +1,7 @@
 ---
 id: area-triangolo-tre-lati
 versione: corretta
-titolo: Esercizio: tre lati di un triangolo e chiede l'area
-indice: Area di un triangolo dati i tre lati
+titolo: Area di un triangolo dati i tre lati (Carnot o Erone)
 quaderno: Matematica 5
 pagine: 139
 tipo: esercizio
@@ -11,7 +10,7 @@ tag: [triangolo, area, tre lati, teorema di Carnot, teorema del coseno, seno, co
 voci: [Area di un triangolo con i tre lati, Teorema di Carnot, Teorema del coseno, Area del triangolo con il seno, Tre lati di un triangolo (area)]
 collegate: []
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Quando un esercizio {~~da~>dà~~} 3 lati del triangolo e ne chiede l'area si passa prima dal teorema di Carnot (o {++del++} coseno):

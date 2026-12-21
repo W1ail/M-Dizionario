@@ -1,8 +1,7 @@
 ---
 id: completamento-del-quadrato
 versione: corretta
-titolo: Tecnica del completamento del quadrato
-indice: Completamento del quadrato
+titolo: Completamento del quadrato: riscrivere un polinomio di secondo grado
 quaderno: Matematica 5
 pagine: 138-139
 cartella: Polinomi
@@ -10,7 +9,7 @@ tag: [completamento del quadrato, quadrato di binomio, polinomio di secondo grad
 voci: [Completare il quadrato, Vertice della parabola (completamento del quadrato), Forma canonica della parabola, Quadrato di binomio (completamento)]
 collegate: [immagine-di-una-funzione]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Il completamento del quadrato serve a riscrivere un polinomio di secondo grado in modo che la variabile compaia una volta sola dentro una parentesi al quadrato.

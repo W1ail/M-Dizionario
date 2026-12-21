@@ -1,8 +1,7 @@
 ---
 id: poligoni-inscritti-stessa-circonferenza
 versione: corretta
-titolo: Due poligoni diversi inscritti nella stessa circonferenza (E)
-indice: Poligoni inscritti nella stessa circonferenza
+titolo: Poligoni regolari inscritti nella stessa circonferenza: il raggio in comune
 quaderno: Matematica 5
 pagine: 148
 tipo: esercizio
@@ -11,7 +10,7 @@ tag: [esercizio, poligoni regolari, poligoni inscritti, circonferenza, raggio, a
 voci: [Due poligoni nella stessa circonferenza, Confrontare le aree di due poligoni inscritti, Poligoni inscritti nello stesso cerchio]
 collegate: [poligoni-regolari, ottagono-regolare-rettangolo]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Qui la cosa in comune è il raggio, ossia il lato {++obliquo++} dei triangoli isosceli {++in cui si divide ogni poligono (vedi [Poligoni regolari](#poligoni-regolari))++}, dunque è chiaro che bisogna calcolare l'angolo {++al centro++}, poi l'area come visto {++($\text{Area} = \frac{n}{2} R^2 \sin\left(\frac{360°}{n}\right)$)++} e poi confrontare le aree (quindi si parte dai triangoli per calcolare le aree).
