@@ -7,7 +7,7 @@ tag: [valore assoluto, modulo, valori assoluti annidati, equazioni, disequazioni
 voci: [Valori assoluti annidati, Moduli annidati, Modulo dentro un modulo, Equazioni con valori assoluti annidati, Disequazioni con valori assoluti annidati]
 quaderno: Matematica 5
 pagine: 133-134
-collegate: []
+collegate: [equazione-irrazionale-condizioni-esistenza]
 inserita: 2026-12-05
 aggiornata: 2026-12-21
 ---
