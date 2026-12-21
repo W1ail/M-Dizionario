@@ -74,4 +74,4 @@ In tutti gli altri casi devo raccogliere e spezzare tramite raccoglimenti e form
 - Pag. 25: il riquadro (qui reso con il rientro) è a destra; «Posso risolvere» e «o» sono letture incerte. In $\sin(2x) = (\sin(3x)$ la parentesi si apre prima di $\sin$ e non si chiude. Una freccia ✓ va dal riquadro alla frase «In tutti gli altri casi …».
 - Pag. 25: la riga «(c'è poi … →» è a matita, «PAG. 29» è in rosso.
 - Pag. 25: tutta la parte bassa («Metodo dell'angolo aggiunto», con i passaggi 1), 2), 3) su $\frac{1}{2}\sin(x) + \frac{\sqrt{3}}{2}\cos(x) = \frac{k}{2}$) è barrata, come la nota a matita a destra: non trascritte.
-- Pag. 26 non è tra le foto. In cima a pag. 27, prima del nuovo titolo rosso, ci sono due formule barrate (non trascritte) e la nota a matita «Da riordinare totalmente …»: per la regola del titolo rosso appartiene a questo argomento.
+- Pag. 26 è tutta cancellata, quindi non è trascritta. In cima a pag. 27, prima del nuovo titolo rosso, ci sono due formule barrate (non trascritte) e la nota a matita «Da riordinare totalmente …»: per la regola del titolo rosso appartiene a questo argomento.

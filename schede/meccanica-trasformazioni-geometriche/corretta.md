@@ -61,4 +61,4 @@ quindi ora $y' - 2 = (x' - 3)^2$, che è identico a $y = x^2$ {++(è la stessa m
 
 ↙ Così ho ricavato il processo per creare un ponte tra i due, e l'{~~eq~>equazione~~} iniziale (col sistema) fa esattamente questo processo, invertendo le {~~eq~>equazioni~~}.
 
-Dalla prima equazione, isolando {~~$x'$~>$x$~~} si ricava {++$x = x' - 3$++}{>>il testo continua a pag. 77, che non è nelle foto<<}
+Dalla prima equazione, isolando {~~$x'$~>$x$~~} si ricava {++$x = x' - 3$, e dalla seconda $y = y' - 2$; sostituendo in $y = x^2$ si ritrova $y' - 2 = (x' - 3)^2$.++}{>>sul quaderno il testo si interrompe qui<<}

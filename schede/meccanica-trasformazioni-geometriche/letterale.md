@@ -71,4 +71,4 @@ Dalla prima equazione, isolando $x'$ si ricava.
 - La lettera che ho letto $k$ (in $\frac{1}{k}$ e in $k \neq 0$) assomiglia a una $u$.
 - Pag. 75: dopo «il nome» c'è una parola barrata; dopo «dentro quella» due parole barrate.
 - Pag. 76: «la ~~nuova~~ vecchia macchina»: «vecchia» è scritto sopra «nuova», che è barrato. Dopo «Ora» e dopo «isolando» ci sono parole barrate.
-- L'argomento continua a pag. 77, che non è nelle foto: l'ultima frase resta a metà.
+- Il testo si interrompe qui, con l'ultima frase a metà: sul quaderno non continua a pag. 77.
