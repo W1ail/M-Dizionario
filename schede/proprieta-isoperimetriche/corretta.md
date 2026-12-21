@@ -1,8 +1,7 @@
 ---
 id: proprieta-isoperimetriche
 versione: corretta
-titolo: Le proprietà isoperimetriche
-indice: Proprietà isoperimetriche
+titolo: Proprietà isoperimetriche: perché il cerchio è la figura più efficiente
 quaderno: Matematica 5
 pagine: 150-151
 cartella: Geometria / Poligoni regolari

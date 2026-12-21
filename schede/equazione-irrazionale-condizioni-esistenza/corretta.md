@@ -1,7 +1,7 @@
 ---
 id: equazione-irrazionale-condizioni-esistenza
 versione: corretta
-titolo: Equazione irrazionale e condizioni di esistenza
+titolo: Equazione irrazionale √A = B: sistema e condizioni di esistenza
 quaderno: Matematica 5
 pagine: 152
 cartella: Equazioni e Disequazioni / Irrazionali
