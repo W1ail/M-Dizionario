@@ -1,7 +1,7 @@
 ---
 id: funzione-composta-sale-e-scende
 versione: corretta
-titolo: Caratteristiche - Funzione composta: sale e scende
+titolo: Funzione composta: quando cresce e quando decresce
 cartella: Funzioni / Monotonia
 tag: [funzione composta, monotonia, crescente, decrescente, segni, somma di funzioni, costante, reciproco, verso]
 voci: [Monotonia delle funzioni composte, Funzione composta (crescente o decrescente), Le 3 operazioni sicure (monotonia), Operazioni sicure sulla monotonia, Reciproco di una funzione (monotonia), Somma di funzioni monotone, Costante per una funzione (monotonia)]
@@ -9,7 +9,7 @@ quaderno: Matematica 5
 pagine: 129
 collegate: [equazioni-esponenziali-basi-diverse]
 inserita: 2026-12-05
-aggiornata: 2026-12-05
+aggiornata: 2026-12-21
 ---
 
 Quando ci sono funzioni composte l'{~~atteggiamento~>andamento~~} finale si ottiene moltiplicando i loro segni {++($+$ = crescente, $-$ = decrescente; il primo segno è quello della funzione esterna, il secondo quello della funzione interna)++}.

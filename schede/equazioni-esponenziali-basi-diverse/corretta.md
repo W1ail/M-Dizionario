@@ -1,7 +1,7 @@
 ---
 id: equazioni-esponenziali-basi-diverse
 versione: corretta
-titolo: Memorandum - Equazioni a basi diverse
+titolo: Equazioni esponenziali a basi diverse: una sola soluzione grazie alla monotonia
 cartella: Equazioni e Disequazioni / Esponenziali
 tag: [esponenziali, basi diverse, monotonia, unicità della soluzione, memorandum]
 voci: [Equazioni esponenziali a basi diverse, Basi diverse (equazioni esponenziali)]
@@ -9,7 +9,7 @@ quaderno: Matematica 5
 pagine: 128-129
 collegate: [funzione-composta-sale-e-scende]
 inserita: 2026-12-05
-aggiornata: 2026-12-05
+aggiornata: 2026-12-21
 ---
 
 L'idea è ridurre l'{~~eq~>equazione~~} a un membro strettamente monotono e un altro {++che++} è una costante {~~(o con monotonia opposta~>(oppure a due membri con monotonia opposta).~~}

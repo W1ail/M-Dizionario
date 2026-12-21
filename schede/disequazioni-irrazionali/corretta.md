@@ -1,7 +1,7 @@
 ---
 id: disequazioni-irrazionali
 versione: corretta
-titolo: Disequazioni irrazionali
+titolo: Disequazioni irrazionali: come costruire i sistemi
 cartella: Equazioni e Disequazioni / Irrazionali
 tag: [disequazioni irrazionali, radice quadrata, sistema, segno del secondo membro, elevare al quadrato, maggiore-uguale, minore-uguale]
 voci: [Disequazioni con la radice, Radice minore di B (disequazioni irrazionali), Radice maggiore di B (disequazioni irrazionali), Sistemi delle disequazioni irrazionali]
@@ -9,7 +9,7 @@ quaderno: Matematica 5
 pagine: 131-132
 collegate: []
 inserita: 2026-12-05
-aggiornata: 2026-12-05
+aggiornata: 2026-12-21
 ---
 
 Per impostare il sistema basta solo un po' di buon senso:

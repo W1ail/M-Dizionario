@@ -1,8 +1,7 @@
 ---
 id: triangoli-notevoli
 versione: corretta
-titolo: Proporzioni fisse dei 4 triangoli notevoli
-indice: Triangoli notevoli (proporzioni fisse)
+titolo: Triangoli notevoli: le proporzioni fisse dei lati
 quaderno: Matematica 5
 pagine: 143-144
 cartella: Geometria / Triangoli
@@ -10,7 +9,7 @@ tag: [triangoli notevoli, triangolo rettangolo, 30-60-90, 45-45-90, triangolo eq
 voci: [Triangolo 30 60 90, Triangolo 45 45 90, Metà triangolo equilatero, Mezzo quadrato (triangolo 45 45 90), Triangolo isoscele 120 30 30, Diagonale dell'esagono regolare, Terne pitagoriche]
 collegate: [poligoni-regolari, ottagono-regolare-rettangolo, area-triangolo-tre-lati]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Quasi tutti i problemi coi triangoli notevoli possono essere risolti sfruttando le proporzioni fisse di quattro triangoli notevoli.
