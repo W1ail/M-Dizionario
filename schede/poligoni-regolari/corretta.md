@@ -1,8 +1,7 @@
 ---
 id: poligoni-regolari
 versione: corretta
-titolo: Poligoni regolari, proprietà e caratteristiche (approfondimento sulle diagonali)
-indice: Poligoni regolari
+titolo: Poligoni regolari: angoli, diagonali e proprietà
 quaderno: Matematica 5
 pagine: 145-147
 cartella: Geometria / Poligoni regolari

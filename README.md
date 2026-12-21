@@ -26,7 +26,7 @@ I dati sono solo questi file di testo. GitHub conserva ogni versione di ogni fil
 ---
 id: nome-della-cartella
 versione: corretta
-titolo: Memorandum - Equazioni a basi diverse
+titolo: Equazioni esponenziali a basi diverse: una sola soluzione grazie alla monotonia
 quaderno: Matematica 5
 pagine: 128-129
 cartella: Analisi / Funzioni / Monotonia
@@ -38,7 +38,9 @@ aggiornata: 2026-12-05
 ---
 ```
 
-Nell'indice A–Z ogni argomento compare una volta sola, col titolo senza l'etichetta iniziale: «Memorandum - Equazioni a basi diverse» sta sotto la E come «Equazioni a basi diverse». Per scegliere un altro nome nell'indice si aggiunge `indice: Nome nell'indice`.
+Il `titolo` della versione corretta riassume l'argomento, per capire subito di cosa parla la scheda (senza etichette come «Memorandum» o «Approfondimento»); il titolo rosso del quaderno, così com'è scritto, resta nel `titolo` di `letterale.md`.
+
+Nell'indice A–Z ogni argomento compare una volta sola, col titolo senza un'eventuale etichetta iniziale: «Memorandum - Equazioni a basi diverse» starebbe sotto la E come «Equazioni a basi diverse». Per scegliere un altro nome nell'indice si aggiunge `indice: Nome nell'indice`.
 
 `quaderno` è il nome del quaderno da cui viene l'argomento, `pagine` le sue pagine (una sola, `139`, oppure da-a, `136-137`). Nel sito le pagine compaiono in verde sotto il titolo, accanto al nome del quaderno. Le schede più vecchie potevano avere `fonte: Quaderno p. 129`: il sito ne legge ancora le pagine.
 

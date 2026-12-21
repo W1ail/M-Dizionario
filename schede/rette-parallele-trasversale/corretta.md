@@ -1,7 +1,7 @@
 ---
 id: rette-parallele-trasversale
 versione: corretta
-titolo: Rette parallele tagliate da una trasversale
+titolo: Rette parallele tagliate da una trasversale: gli otto angoli
 quaderno: Matematica 5
 pagine: 140-141
 cartella: Geometria / Rette e angoli
@@ -9,7 +9,7 @@ tag: [rette parallele, trasversale, angoli alterni, angoli corrispondenti, angol
 voci: [Angoli alterni interni, Angoli alterni esterni, Angoli corrispondenti, Angoli coniugati interni, Angoli coniugati esterni, Teorema di Talete, Parallele tagliate da una trasversale]
 collegate: [triangoli-notevoli]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Quando due rette parallele $r \parallel s$ vengono tagliate da una retta trasversale $t$, si formano 8 angoli che obbediscono a regole di uguaglianza e {~~similarità~>supplementarietà~~}:

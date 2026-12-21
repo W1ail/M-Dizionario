@@ -8,11 +8,16 @@ qui ci sono solo l'ordine e le cartelle ancora vuote. Si modifica dal sito (Cart
   - Esponenziali
   - Valori assoluti
   - Irrazionali
+  - Goniometriche
+  - Problemi
 - Funzioni
   - Monotonia
   - Parità e disparità
   - Immagine
+  - Trasformazioni geometriche
 - Polinomi
+- Numeri
+  - Razionali e irrazionali
 - Trigonometria
 - Geometria
   - Rette e angoli

@@ -1,8 +1,7 @@
 ---
 id: corda-vista-sotto-un-angolo
 versione: corretta
-titolo: "La corda AB è vista sotto un angolo α da P"
-indice: Corda vista sotto un angolo da un punto
+titolo: Corda vista sotto un angolo da un punto: dove sta P
 quaderno: Matematica 5
 pagine: 140
 cartella: Geometria / Circonferenza
@@ -10,7 +9,7 @@ tag: [circonferenza, corda, angolo alla circonferenza, angolo al centro, arco ma
 voci: [Corda vista sotto un angolo, Angolo alla circonferenza, Angolo al centro e angolo alla circonferenza, Dove si trova il punto P (corda vista sotto un angolo)]
 collegate: [poligoni-regolari]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Significa che $P$ è il vertice dell'angolo alla circonferenza $\widehat{APB} = \alpha$ i cui lati passano per $A$ e $B$.

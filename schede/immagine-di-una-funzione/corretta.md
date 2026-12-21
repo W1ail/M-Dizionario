@@ -1,8 +1,7 @@
 ---
 id: immagine-di-una-funzione
 versione: corretta
-titolo: Come si calcola l'immagine di una funzione
-indice: Immagine di una funzione
+titolo: Immagine di una funzione: tre modi per calcolarla
 quaderno: Matematica 5
 pagine: 137-138
 cartella: Funzioni / Immagine
@@ -10,7 +9,7 @@ tag: [immagine, insieme immagine, funzione inversa, metodo algebrico, funzione c
 voci: [Immagine di una funzione, Insieme immagine, Calcolare l'immagine, Metodo algebrico (immagine), Costruzione a catena (immagine), Immagine e funzione inversa]
 collegate: [completamento-del-quadrato, funzione-composta-sale-e-scende]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Ricordando che l'immagine di una funzione è l'insieme dei valori effettivamente raggiunti {~~dall'asse $y$~>sull'asse $y$~~}, per calcolare l'immagine di una funzione si usano 3 strategie, a seconda di come è scritta la formula:

@@ -1,8 +1,7 @@
 ---
 id: parita-disparita-funzione
 versione: corretta
-titolo: Riconoscere parità e disparità di una funzione
-indice: Parità e disparità di una funzione
+titolo: Parità e disparità di somme, prodotti e composizioni di funzioni
 quaderno: Matematica 5
 pagine: 136-137
 cartella: Funzioni / Parità e disparità
@@ -10,7 +9,7 @@ tag: [funzione pari, funzione dispari, parità, disparità, simmetria, somma di 
 voci: [Funzioni pari e dispari, Pari o dispari (funzioni), Tabella pari e dispari, Simmetrie di una funzione, Parità della funzione composta, Somma di una pari e una dispari]
 collegate: [funzione-composta-sale-e-scende]
 inserita: 2026-12-10
-aggiornata: 2026-12-10
+aggiornata: 2026-12-21
 ---
 
 Quando c'è una funzione costruita unendo due funzioni $f$ e $g$ (su domini simmetrici) si può prevedere il risultato senza fare tutti i calcoli seguendo questa tabella{++ (ricorda: $f$ è pari se $f(-x) = f(x)$, dispari se $f(-x) = -f(x)$)++}:
